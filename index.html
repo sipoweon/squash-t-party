@@ -2226,7 +2226,8 @@ function startAnim(svg,d,cap){
     // Nur das Nächste zeigen: Laufwege dieses und des nächsten Schritts, Ballweg des nächsten Schlags
     let h='';
     for(let j=1;j<=1;j++){const n=steps[(i+j)%steps.length];
-      if(n.b) h+=`<polyline points="${pts(n.b)}" style="fill:none;stroke:var(--path);stroke-opacity:${j===1?.42:.2};stroke-width:.04;stroke-linejoin:round;stroke-linecap:round"/>`;}
+      if(n.b){const q=(i+j)%steps.length,nk=keys.reduce((m,k)=>dist(P0[q][k],n.b[0])<dist(P0[q][m],n.b[0])?k:m,keys[0]);
+        h+=`<polyline points="${pts(n.b)}" style="fill:none;stroke:${PC[nk]};stroke-opacity:.3;stroke-width:.04;stroke-linejoin:round;stroke-linecap:round"/>`;}}
     for(let j=0;j<=1;j++){const k=(i+j)%steps.length,n=steps[k];
       Object.entries(n.to||{}).forEach(([pk,t])=>{const f=P0[k][pk];if(f&&dist(f,t)>.15)
         h+=`<line x1="${f[0]}" y1="${f[1]}" x2="${t[0]}" y2="${t[1]}" style="stroke:${PC[pk]};stroke-opacity:${j===0?.75:.35};stroke-width:.05;stroke-dasharray:.13 .1;stroke-linecap:round"/><circle cx="${t[0]}" cy="${t[1]}" r=".09" style="fill:${PC[pk]};fill-opacity:${j===0?.75:.35}"/>`;});}
