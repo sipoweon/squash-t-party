@@ -83,18 +83,32 @@ h1 span{color:var(--accent);white-space:nowrap;background:linear-gradient(transp
 .thumb.fig{background:var(--outside);border-radius:8px;padding:2px}
 .figbox{width:100%;max-width:420px;background:var(--outside);border-radius:12px;padding:6px}
 .figbox svg{display:block;width:100%;height:auto}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:3px}
-.seg button{border:0;background:transparent;padding:8px 2px;border-radius:7px;font-weight:600;font-size:.92rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.seg button .dots{display:flex;gap:3px;height:8px;align-items:center}
-.seg button .dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
-.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.seg button[aria-pressed="true"] .dots i{opacity:1}
-.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-.actions{display:flex;gap:8px;margin-top:10px;align-items:center}
-.actions .count{margin-left:auto;color:var(--muted)}
+.fbar{display:flex;gap:6px;align-items:stretch}
+.fsel{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:5px 19px 6px 9px;cursor:pointer}
+.fsel.wide{flex-grow:1.25}
+.fsel[hidden]{display:none!important}
+.fsel .fk{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.fsel .fv{font-size:.92rem;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.fsel .chev{position:absolute;right:5px;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--muted)}
+.fsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
+.fsel.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.fsel.on .fk,.fsel.on .chev{color:var(--accent-ink);opacity:.8}
+.fsel:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.fdots{display:inline-flex;gap:2px;flex:0 0 auto}
+.fdots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35}
+.fdots i.on{opacity:1}
+.fstar{flex:0 0 42px;border:1px solid var(--rule);background:var(--surface);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fg)}
+.fstar svg{width:20px;height:20px}
+.fstar[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.fstar[aria-pressed="true"] svg{fill:var(--gold);stroke:var(--gold)}
+.fmeta{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:20px}
+.fmeta .count{color:var(--muted);font-size:.9rem}
+.freset{margin-left:auto;border:0;background:none;padding:0;font-weight:600;font-size:.88rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lvl .lvto{margin:0 3px;color:var(--muted);font-size:.8rem;line-height:1}
+.lvchip.dim,.lvlist button.dim{opacity:.45}
+.lvchip.dim[aria-pressed="true"]{opacity:1}
+.rulecard .rk .rlv{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.lvlist .lvl{margin-left:auto}
 .btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn.primary{background:var(--accent);color:var(--accent-ink);flex:1}
 .btn.ghost{background:var(--surface);border:1px solid var(--rule)}
@@ -205,12 +219,13 @@ main{padding-block:14px 40px}
 </div></div>
 <div class="filters"><div class="wrap">
   <div class="modes" id="modes" role="group" aria-label="Bereich"><button type="button" id="mode-court" data-m="court" aria-pressed="true">Auf dem Court</button><button type="button" id="mode-body" data-m="body" aria-pressed="false">Für den Körper</button></div>
-  <div class="seg" id="seg" role="group" aria-label="Anzahl Spieler"></div>
-  <div class="chips" id="chips" role="group" aria-label="Spielbereich"></div>
-  <div class="actions">
-    <button class="btn ghost" id="favf" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span id="favlbl">Favoriten</span></button>
-    <div class="count" id="count"></div>
+  <div class="fbar" id="fbar">
+    <label class="fsel" id="f-pl"><span class="fk" id="fk-pl">Spieler</span><span class="fv" id="fv-pl"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="s-pl"></select></label>
+    <label class="fsel" id="f-lv"><span class="fk" id="fk-lv">Niveau</span><span class="fv" id="fv-lv"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="s-lv"></select></label>
+    <label class="fsel wide" id="f-cat"><span class="fk" id="fk-cat">Bereich</span><span class="fv" id="fv-cat"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="s-cat"></select></label>
+    <button type="button" class="fstar" id="favf" aria-pressed="false" aria-label="Nur Favoriten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
   </div>
+  <div class="fmeta"><span class="count" id="count"></span><button type="button" class="freset" id="freset" hidden>Filter zurücksetzen</button></div>
 </div></div>
 <div class="wrap">
   <main>
@@ -1373,7 +1388,7 @@ function seq(shots,o={}){
       if(!x.l){nd+=' oder '+ors.map(r=>SHOT[r[0]].n[0]).join(' oder ');ne+=' or '+ors.map(r=>SHOT[r[0]].n[1]).join(' or ');}
     }
     if(x.note){nd+=' · '+x.note[0];ne+=' · '+x.note[1];}
-    st.l=[h+' · '+nd,h+' · '+ne];
+    st.l=ks.length===1?[nd,ne]:[h+' · '+nd,h+' · '+ne];
     if(x.k) st.k=x.k;
     return st;
   });
@@ -1931,6 +1946,128 @@ const kname=k=>L2(KIND[k]);
 /* Aufwärmen an der Seitenwand gehört zu den anderen Aufwärm-Übungen auf dem Court */
 (()=>{const i=D.findIndex(x=>x.id==='sidewall-warmup'),j=D.findIndex(x=>x.id==='pre-match-hit');if(i>=0&&j>=0){const [x]=D.splice(i,1);D.splice(D.findIndex(y=>y.id==='pre-match-hit')+1,0,x);}})();
 
+/* ---------- Varianten aus dem Text als animierte Stufen ---------- */
+const SWD=[[/Vorhand/g,'§V'],[/Rückhand/g,'Vorhand'],[/§V/g,'Rückhand'],[/links/g,'§L'],[/rechts/g,'links'],[/§L/g,'rechts']];
+const SWE=[[/Forehand/g,'§F'],[/forehand/g,'§f'],[/Backhand/g,'Forehand'],[/backhand/g,'forehand'],[/§F/g,'Backhand'],[/§f/g,'backhand'],[/left/g,'§l'],[/right/g,'left'],[/§l/g,'right']];
+const swp=(t,R)=>R.reduce((a,[r,x])=>a.replace(r,x),t);
+const mxp=p=>[W-p[0],p[1]];
+const mlab=l=>{const de=Array.isArray(l)?l[0]:l, enl=Array.isArray(l)?l[1]:(EN.l[l]||l);return [swp(de,SWD),swp(enl,SWE)]};
+function mirA(a){
+  const start={};Object.entries(a.start).forEach(([k,v])=>start[k]=mxp(v));
+  const steps=a.steps.map(s=>{const t={...s,l:mlab(s.l)};
+    if(s.b)t.b=s.b.map(mxp); if(s.o)t.o=s.o.map(q=>q.map(mxp)); if(s.h)t.h=mxp(s.h);
+    t.to={};Object.entries(s.to||{}).forEach(([k,v])=>t.to[k]=mxp(v)); return t;});
+  return {...a,start,steps};
+}
+const mirZ=z=>(z||[]).map(q=>q.r?{...q,r:[W-q.r[0]-q.r[2],q.r[1],q.r[2],q.r[3]]}:q.line?{...q,line:q.line.map(mxp)}:q);
+/* Übung ohne Stufen bekommt eine Grundform aus ihrem ersten Satz */
+function addSt(id,...ns){
+  const d=D.find(x=>x.id===id); if(!d) throw new Error('fehlt '+id);
+  if(!d.stages){const e=EN.d[id]||d.en||{};d.stages=[stg('base',d.n,[d.so[0],(e.so||d.so)[0]],null,{lv:d.lv})];}
+  d.stages.push(...ns); if(!d.s.includes('pw')&&ns.some(x=>x.pw)) d.s=[...d.s,'pw'];
+}
+const mirSt=(id,n,r,lv)=>{const d=D.find(x=>x.id===id);return stg('var',n,r,mirA(d.a),{z:mirZ(d.z),m:d.m,lv});};
+const SBOX=[{r:[4.8,SL,1.6,1.6],t:'tabu',l:['Tabu','No-go']}];
+const solo=(sh)=>seq(sh);
+const FV=(de,en)=>['Vorhand · '+de,'Forehand · '+en], RH=(de,en)=>['Rückhand · '+de,'Backhand · '+en];
+
+addSt('boast-cross-solo',mirSt('boast-cross-solo',['Andere Seite','Other side'],['Dieselbe Übung von der anderen Seite: Rückhand-Boast, dann Vorhand-Cross.','The same drill from the other side: backhand boast, then forehand cross-court.'],2));
+addSt('boast-drop-cross',stg('var','Boast, Drop, Drive',['Statt des Cross nach dem Drop ein gerader Drive. Dadurch wechselt die Seite nach jedem Durchgang.','Instead of the cross-court after the drop, a straight drive. This switches sides after every cycle.'],
+  solo([['A','boast','BR','FL',{l:FV('Boast','boast')}],['A','drop','FL','fl',{l:RH('Drop','drop')}],['A','drive','fl','BL',{l:RH('gerader Drive','straight drive')}],
+        ['A','boast','BL','FR',{l:RH('Boast','boast')}],['A','drop','FR','fr',{l:FV('Drop','drop')}],['A','drive','fr','BR',{l:FV('gerader Drive','straight drive')}]]),{lv:2}));
+addSt('aufschlag-return',mirSt('aufschlag-return',['Andere Seite','Other side'],['Aufschlag aus dem anderen Aufschlagfeld, Return und Erlaufen auf der anderen Seite.','Serve from the other service box, return and retrieve on the other side.'],2));
+addSt('drop-serie',stg('var',['Mit Cross-Drop','With cross-court drop'],['Jeder fünfte Ball geht als Cross-Drop in die andere vordere Ecke. Dort geht es mit geraden Drops weiter.','Every fifth ball goes as a cross-court drop into the other front corner. Play continues there with straight drops.'],
+  (()=>{const a=[5.3,1.9],b=[5.55,1.5],c=[1.1,1.9],e=[0.85,1.5];
+   return solo([['A','drop',a,b,{l:FV('Drop','drop')}],['A','drop',b,a,{l:FV('Drop','drop')}],['A','drop',a,b,{l:FV('Drop','drop')}],['A','drop',b,a,{l:FV('Drop','drop')}],['A','xdrop',a,c,{l:FV('5. Ball: Cross-Drop','5th ball: cross-court drop')}],
+                ['A','drop',c,e,{l:RH('Drop','drop')}],['A','drop',e,c,{l:RH('Drop','drop')}],['A','drop',c,e,{l:RH('Drop','drop')}],['A','drop',e,c,{l:RH('Drop','drop')}],['A','xdrop',c,a,{l:RH('5. Ball: Cross-Drop','5th ball: cross-court drop')}]]);})(),{lv:2}));
+(()=>{const g=D.find(x=>x.id==='ghosting-6');
+ addSt('ghosting-6',
+  stg('var',['Nur vorne','Front only'],['Nur die beiden vorderen Ecken, nach jeder Ecke zurück zum T.','Only the two front corners, back to the T after each corner.'],{start:{A:T},steps:[gh(['Vorne links','Front left'],{A:[1.0,1.2]}),gh(['Zurück zum T','Back to the T'],{A:T}),gh(['Vorne rechts','Front right'],{A:[5.4,1.2]}),gh(['Zurück zum T','Back to the T'],{A:T})]},{lv:1}),
+  stg('var',['Nur hinten','Back only'],['Nur die beiden hinteren Ecken, nach jeder Ecke zurück zum T.','Only the two back corners, back to the T after each corner.'],{start:{A:T},steps:[gh(['Hinten links','Back left'],{A:[1.0,8.7]}),gh(['Zurück zum T','Back to the T'],{A:T}),gh(['Hinten rechts','Back right'],{A:[5.4,8.7]}),gh(['Zurück zum T','Back to the T'],{A:T})]},{lv:1}));})();
+addSt('kurzer-kanal',mirSt('kurzer-kanal',['Rückhandseite','Backhand side'],['Der Kanal liegt jetzt auf der Rückhandseite.','The channel is now on the backhand side.'],2));
+addSt('halbes-court',stg('cond',['Nur Drives und Drops','Drives and drops only'],['Wie die Grundform, aber nur Drives und Drops sind erlaubt, keine Boasts.','As the base drill, but only drives and drops are allowed, no boasts.'],null,{lv:1}));
+addSt('feed-shot',mirSt('feed-shot',['Rückhandseite','Backhand side'],['Das Zuspiel kommt auf die Rückhand.','The feed goes to the backhand.'],2));
+addSt('boast-drop-drive',
+  stg('opt',['Drive oder Cross','Drive or cross-court'],['Der dritte Schlag darf gerade oder cross gespielt werden.','The third shot may go straight or cross-court.'],
+   seq([['A','boast','BR','FL'],['B','drop','FL','fl'],['A','drive','fl','BL',{or:['cross','BR']}],['B','boast','BL','FR'],['A','drop','FR','fr'],['B','cross','fr','BR',{or:['drive','BL']}]]),{lv:2}),
+  stg('var','Boast, Drop, Lob',['Auf den Drop folgt ein hoher Cross-Lob statt des Drives, zurück in die Ecke des Boasters.','The drop is followed by a high cross-court lob instead of the drive, back into the boaster’s corner.'],
+   seq([['A','boast','BR','FL'],['B','drop','FL','fl'],['A','lob','fl','BR']]),{lv:2}));
+addSt('zuspiel-drive',
+  stg('var',['Vorhand und Rückhand im Wechsel','Forehand and backhand alternately'],['A spielt abwechselnd auf die Vorhand und die Rückhand zu. B spielt immer gerade in die Länge.','A feeds alternately to the forehand and the backhand. B always drives straight to length.'],
+   seq([['A','feed','BR','FR'],['B','drive','FR','BR'],['A','xfeed','BR','FL'],['B','drive','FL','BL'],['A','feed','BL','FL'],['B','drive','FL','BL'],['A','xfeed','BL','FR'],['B','drive','FR','BR']],{home:{A:'Tb',B:'T'}}),{lv:1}),
+  stg('opt',['Zuspiel Cross oder Boast','Feed cross-court or boast'],['A spielt kurz cross oder mit einem Boast zu. B antwortet immer gerade.','A feeds short cross-court or with a boast. B always answers straight.'],
+   seq([['A','boast','BR','FL',{or:['xfeed','FL']}],['B','drive','FL','BL'],['A','xfeed','BL','FR',{or:['boast','FR']}],['B','drive','FR','BR']],{home:{A:'Tb',B:'T'}}),{lv:2}));
+SHOT.slob={n:['gerader Lob','straight lob'],w:'F'};SLOW.slob=1;
+addSt('boast-lob',
+  stg('var','Boast, Straight Lob',['Gerader Lob statt Cross: B boastet, A spielt den Lob an der Wand entlang nach hinten.','Straight lob instead of cross-court: B boasts, A lobs down the wall to the back.'],
+   seq([['B','boast','BR','FL'],['A','slob','FL','BL'],['B','boast','BL','FR'],['A','slob','FR','BR']],{home:{A:'T',B:'Tb'}}),{lv:2}),
+  stg('opt',['Gerader oder Cross-Lob','Straight or cross-court lob'],['A darf frei zwischen geradem Lob und Cross-Lob wählen.','A may choose freely between a straight and a cross-court lob.'],
+   seq([['B','boast','BR','FL'],['A','slob','FL','BL',{or:['lob','BR']}],['B','boast','BL','FR'],['A','lob','FR','BL',{or:['slob','BR']}],['B','boast','BL','FR'],['A','slob','FR','BR',{or:['lob','BL']}]],{home:{A:'T',B:'Tb'}}),{lv:2}));
+addSt('drop-test',stg('var',['Antwort mit Cross-Drop','Answer with a cross-court drop'],['B antwortet mit einem Cross-Drop in die andere vordere Ecke. A spielt von dort cross zurück.','B answers with a cross-court drop into the other front corner. A feeds cross-court back from there.'],
+   seq([['A','xfeed','fl','FR'],['B','xdrop','FR','fl']],{home:{A:[1.8,2.6],B:[4.4,2.9]}}),{lv:2}));
+addSt('volley-zuspiel',
+  stg('var',['Cross-Zuspiel, Volley gerade','Cross-court feed, straight volley'],['A spielt von hinten hoch cross zu. B nimmt den Ball volley und spielt gerade in die Länge.','A feeds high cross-court from the back. B takes it on the volley and hits straight to length.'],
+   seq([['A','cross','BL','MR',{w:'F',l:['hohes Cross-Zuspiel','high cross-court feed']}],['B','vdrive','MR','BR'],['A','cross','BR','ML',{w:'F',l:['hohes Cross-Zuspiel','high cross-court feed']}],['B','vdrive','ML','BL']],{home:{A:'Tb',B:'T'}}),{lv:2}),
+  stg('var',['Gerades Zuspiel, Volley cross','Straight feed, cross-court volley'],['A spielt gerade zu. B volleyt cross in die andere hintere Ecke, A läuft hinterher.','A feeds straight. B volleys cross-court into the other back corner, A chases it.'],
+   seq([['A','feed','BR','MR'],['B','vcross','MR','BL'],['A','feed','BL','ML'],['B','vcross','ML','BR']],{home:{A:'Tb',B:'T'}}),{lv:2}));
+[['rails',[0]],['rails-3p',[0]]].forEach(([id])=>addSt(id,stg('cond',['Aufschlagfeld tabu','Service box out'],['Wer den Ball ins Aufschlagfeld spielt, verliert den Punkt. Das zwingt zu tiefer Länge.','Whoever hits the ball into the service box loses the point. This forces deep length.'],null,{z:SBOX,lv:2})));
+addSt('laengen-spiel',stg('cond',['Tief sterben lassen','Make it die deep'],['Ein Punkt zählt nur, wenn der Ball nach dem zweiten Aufsprung vor der Rückwand liegen bleibt.','A point only counts if the ball dies before the back wall after the second bounce.'],null,{z:[TABU_BACK],lv:2}));
+addSt('drive-volley-drop',
+  mirSt('drive-volley-drop',['Rückhandseite','Backhand side'],['Dieselbe Übung auf der Rückhandseite.','The same drill on the backhand side.'],2),
+  stg('var',['Volley-Drop als Cross','Volley drop cross-court'],['B spielt den Volley-Drop cross in die andere vordere Ecke. A läuft hin und spielt gerade nach hinten.','B plays the volley drop cross-court into the other front corner. A runs there and hits straight to the back.'],
+   seq([['A','drive','BR','MR'],['B','vdrop','MR','fl',{l:['Volley-Drop cross','cross-court volley drop']}],['A','drive','fl','BL'],['B','drive','BL','ML'],['A','vdrop','ML','fr',{l:['Volley-Drop cross','cross-court volley drop']}],['B','drive','fr','BR']]),{lv:3}));
+addSt('short-game',stg('cond',['Nur gerade Drops','Straight drops only'],['Nur gerade Drops sind erlaubt. Beide spielen auf derselben Seite und wechseln sich ab.','Only straight drops are allowed. Both play on the same side and take turns.'],
+   seq([['A','drop',[5.2,2.7],[5.35,1.9]],['B','drop',[5.35,1.9],[5.2,2.7]]],{home:{A:[3.7,3.2],B:[3.3,3.9]}}),{lv:2}));
+addSt('short-vs-long',stg('cond',['Vorne nur gerade','Front player straight only'],['Der vordere Spieler darf nur gerade in die Länge spielen, kein Cross.','The front player may only drive straight to length, no cross-court.'],
+   seq([['A','drop','BR','fr'],['B','drive','fr','BR',{k:'cond',l:['nur gerade','straight only']}],['A','boast','BR','FL'],['B','drive','FL','BL',{k:'cond',l:['nur gerade','straight only']}],['A','drop','BL','fl'],['B','drive','fl','BL',{k:'cond',l:['nur gerade','straight only']}],['A','boast','BL','FR'],['B','drive','FR','BR',{k:'cond',l:['nur gerade','straight only']}]],{home:{A:'Tb',B:'Tf'}}),{lv:2}));
+addSt('pressure-drill',mirSt('pressure-drill',['Rückhandseite','Backhand side'],['A volleyt jetzt auf der Rückhandseite, B spielt alles dorthin zurück.','A now volleys on the backhand side, B returns everything there.'],3));
+addSt('boast-drive-rotation',stg('var',['Cross statt Drive','Cross-court instead of drive'],['B boastet, A und C spielen vorne abwechselnd einen Cross zurück in die Ecke von B.','B boasts, A and C take turns hitting a cross-court back into B’s corner.'],
+   seq([['B','boast','BR','FL'],['A','cross','FL','BR'],['B','boast','BR','FL'],['C','cross','FL','BR']],{home:{A:[2.7,5.4],B:'Tb',C:[3.7,5.4]}}),{lv:2}));
+addSt('hand-feed-sprint',mirSt('hand-feed-sprint',['Andere Diagonale','Other diagonal'],['Dieselbe Übung auf der anderen Diagonale.','The same drill on the other diagonal.'],1));
+addSt('khan-volleys',mirSt('khan-volleys',['Andere Ecke','Other corner'],['Dieselbe Übung in der anderen vorderen Ecke.','The same drill in the other front corner.'],3));
+
+/* Restliche Varianten-Hinweise wandern in „Zählen & steigern“, der Abschnitt „Varianten“ entfällt */
+const VAKEEP={'gerade-laenge':[0,1],'mittelfeld-tight':[0,1],'gerade-volleys':[0],'volley-acht':[0,1],'rund-ums-court':[0],'diagonalen':[0],
+ 'court-sprints':[0],'court-sprints-2p':[0],'court-sprints-3p':[0],'solo-zirkel':[0],'aufschlag-return':[1],'ueber-der-linie':[0],'feed-shot':[1],
+ 'zuruf-ghosting':[0],'zuruf-ghosting-3p':[0],'volley-spiel':[0,1],'volley-gewinnt':[0],'aufschlag-wettbewerb':[0],'seitenwand-duell':[0,1],
+ 'rotation-rails':[0],'rails-boast':[0],'zwei-gegen-eins':[0],'king-of-court':[0,1],'halbcourt-cross':[0],'straight-vs-cross':[1],
+ 'door-game':[0],'goaltending':[0],'back-wall-drill':[0],'condition-games':[0,1],'two-ball-feeds':[0],'feed-and-kill':[0],'interception-game':[0],
+ 'khan-volleys':[1],'rails':[0],'rails-3p':[0],'cross-volley':[0],'boast-cross-paar':[0],'kill-cross':[0],'three-way-length':[0,1],'three-corner-combo':[0],
+ 'easy-jog':[1],'arm-swings':[0,1],'leg-swings-side':[0],'high-knees':[0],'leg-curls':[0],'lunge-twist':[1],'zigzag':[0],'on-court-warmup':[0],
+ 'pre-match-hit':[0],'sidewall-warmup':[0],'hamstring':[0],'quad':[0],'hip-flexor':[0],'groin':[0],'gluteal':[0],'calf':[0],'shoulder':[0],'squat':[0],
+ 'backward-lunge':[0,1],'split-squat':[0,1],'single-leg-squat':[0],'one-leg-bridge':[0],'side-bridge':[0],'birddog':[0],'curl-up':[0]};
+const VAHIT=[/^(Leichter|Schwerer|Easier|Harder|Fortgeschritten|Advanced)\b/];
+D.forEach(d=>{
+  const k=VAKEEP[d.id]||[], e=EN.d[d.id]||d.en;
+  const add=(ze,items,pre)=>{if(!items.length) return ze;const a=items.filter(x=>!VAHIT[0].test(x)),b=items.filter(x=>VAHIT[0].test(x));const t=[...(a.length?[pre+a.join(' ')]:[]),...b].join(' ');return ze?ze+' '+t:t};
+  if(k.length&&d.va){d.ze=add(d.ze,k.map(i=>d.va[i]),'Auch möglich: ');
+    if(e&&e.va) e.ze=add(e.ze,k.map(i=>e.va[i]),'Also possible: ');}
+  d.va=null; if(e) e.va=null;
+});
+
+/* Schwierigkeit pro Stufe: 1 leicht, 2 mittel, 3 schwer */
+const STLV={
+ 'gerade-laenge':[1,2,1], 'gerade-volleys':[1,2],
+ 'boast-drive':[1,1,2,2], 'boast-cross-paar':[1,1,2,3], 'cross-volley':[1,2], 'rails':[1,1,2,2],
+ 'laengen-spiel':[1,2,2,3,3,2,3,2,3,2,3], 'boast-drop-drive':[2,2,2,3,3,3], 'zuspiel-drive':[1,1,2],
+ 'boast-lob':[2,2,3], 'drop-test':[2,2,3,2], 'volley-zuspiel':[1,2,3,3], 'rails-boast':[2,2],
+ 'straight-vs-cross':[1,2,3,2,2], 'drive-volley-drop':[2,3], 'kill-cross':[2,3,3],
+ 'condition-games':[2,2,2,2,2,3,3,2,1,2,1], 'two-ball-feeds':[1,2,2,2], 'feed-and-kill':[2,3,3],
+ 'boast-drive-rotation':[1,2,2], 'three-corner-combo':[2,3], 'interception-game':[2,3,3,3,3,3],
+ 'three-way-length':[1,2,2], 'rails-3p':[1,1,2,2]
+};
+D.forEach(d=>{
+  if(!d.stages) return;
+  const l=STLV[d.id]||[]; if(l.length>d.stages.length) throw new Error('Niveau passt nicht: '+d.id);
+  d.stages.forEach((s,i)=>{s.lv=l[i]||s.lv||d.lv; if(!s.lv) throw new Error('Niveau fehlt: '+d.id+' #'+i)});
+});
+/* Alle Niveaus einer Übung (bei Stufen: jede Stufe einzeln) */
+const lvSet=d=>d.stages?d.stages.map(s=>s.lv):[d.lv];
+const lvMin=d=>Math.min(...lvSet(d)), lvMax=d=>Math.max(...lvSet(d));
+/* Erste Stufe, die zum gewählten Niveau passt */
+const startStage=d=>{if(!d||!d.stages||!state.lv) return 0;const i=d.stages.findIndex(s=>s.lv===state.lv);return i<0?0:i};
+const LVN={0:['Alle','All'],1:['Leicht','Easy'],2:['Mittel','Medium'],3:['Schwer','Hard']};
+
 /* ---------- Strichmännchen ---------- */
 const mid2=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
 function prepFig(x){
@@ -2031,8 +2168,8 @@ function courtSVG(d0,big){
     s+=`<text x="6.35" y="10.6" text-anchor="end" style="fill:var(--muted);font:600 .24px var(--display);letter-spacing:.04px">${state.lefty?tr('RÜCKHAND','BACKHAND'):tr('VORHAND','FOREHAND')} ▶</text>`;
   }
   const hasBall=a.steps.some(x=>x.b);
-  a.steps.forEach(x=>{ if(x.b) s+=`<polyline points="${pts(x.b)}" style="fill:none;stroke:var(--path);stroke-opacity:${big?.18:.35};stroke-width:${big?.035:.09};stroke-linejoin:round;stroke-linecap:round"/>`; });
-  if(!hasBall||big){
+  if(!big) a.steps.forEach(x=>{ if(x.b) s+=`<polyline points="${pts(x.b)}" style="fill:none;stroke:var(--path);stroke-opacity:${big?.18:.35};stroke-width:${big?.035:.09};stroke-linejoin:round;stroke-linecap:round"/>`; });
+  if(!hasBall&&!big){
     const r=playerRoutes(a);
     Object.keys(r).forEach(k=>{ if(r[k].length>1) s+=`<polyline points="${pts(r[k])}" style="fill:none;stroke:${PC[k]};stroke-opacity:${hasBall?.22:.55};stroke-width:${big?.04:.09};stroke-dasharray:${big?'.12 .1':'.2 .15'};stroke-linejoin:round"/>`; });
   }
@@ -2041,7 +2178,7 @@ function courtSVG(d0,big){
     if(m.t==='racket') s+=`<g transform="translate(${m.p[0]} ${m.p[1]})"><ellipse cx="0" cy="-.2" rx=".17" ry=".23" style="fill:var(--cond-soft);stroke:var(--cond);stroke-width:.06"/><line x1="0" y1=".03" x2="0" y2=".4" style="stroke:var(--cond);stroke-width:.08;stroke-linecap:round"/>${big?`<text x="${m.p[0]>3.2?-.3:.3}" y="0" text-anchor="${m.p[0]>3.2?'end':'start'}" dominant-baseline="central" style="fill:var(--cond);font:700 .3px var(--display)">+3</text>`:''}</g>`;
     if(m.t==='wall') s+=`<line x1=".1" y1=".14" x2="${W-.1}" y2=".14" style="stroke:var(--gold);stroke-width:.14"/>`+(big?`<text x="3.2" y=".62" text-anchor="middle" style="fill:var(--cond);font:700 .27px var(--display);letter-spacing:.03px">${zlab(m.l).toUpperCase()}</text>`:'');
   });
-  if(big) s+=`<g id="hl"></g>`;
+  if(big) s+=`<g id="ahead"></g><g id="hl"></g>`;
   Object.keys(a.start).forEach(k=>{
     const p=a.start[k];
     s+=`<g data-p="${k}" transform="translate(${p[0]} ${p[1]})"><circle r="${big?.3:.42}" style="fill:${PC[k]}"/>${big?`<text text-anchor="middle" dominant-baseline="central" style="fill:var(--ptext);font:700 .32px var(--display)">${k}</text>`:''}</g>`;
@@ -2063,14 +2200,16 @@ function along(p,u){
 }
 let anim=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TEMPO=.75;
 function startAnim(svg,d,cap){
   const a=d.a, keys=Object.keys(a.start);
   const g={}; keys.forEach(k=>g[k]=svg.querySelector(`[data-p="${k}"]`));
-  const ball=svg.querySelector('#ball'), hl=svg.querySelector('#hl');
+  const ball=svg.querySelector('#ball'), hl=svg.querySelector('#hl'), ahead=svg.querySelector('#ahead');
   // Nur wenn eine Sequenz nicht in der Ausgangsaufstellung endet, gibt es einen kurzen Rückweg
   const endPos={...a.start}; a.steps.forEach(s=>Object.assign(endPos,s.to));
   const closed=keys.every(k=>dist(endPos[k],a.start[k])<.05);
   const steps=closed?a.steps:[...a.steps,{l:'Zurück zur Ausgangsposition',to:{...a.start},d:1}];
+  const P0=[];{let q={...a.start};steps.forEach(s=>{P0.push(q);q={...q,...s.to}})}
   const st={i:0,el:0,last:null,speed:1,playing:!reduce,alive:true,pos:{},from:{},ball:null,path:null,hold:null};
   keys.forEach(k=>{st.pos[k]=[...a.start[k]];st.from[k]=[...a.start[k]];});
   function setStep(i){
@@ -2080,10 +2219,18 @@ function startAnim(svg,d,cap){
     st.path=s.b?(st.ball&&dist(st.ball,s.b[0])<.6?[st.ball,...s.b.slice(1)]:s.b):null;
     st.hold=s.h?(st.ball&&dist(st.ball,s.h)<.6?st.ball:s.h):null;
     if(st.path){
-      const col=s.k==='cond'?'var(--cond)':'var(--accent)';
+      const hk=keys.reduce((m,k)=>dist(P0[i][k],s.b[0])<dist(P0[i][m],s.b[0])?k:m,keys[0]), col=PC[hk];
       hl.innerHTML=(s.o||[]).map(q=>{const e=q[q.length-1],p0=[st.path[0],...q.slice(1)];return `<polyline points="${pts(p0)}" style="fill:none;stroke:var(--opt);stroke-opacity:.8;stroke-width:.05;stroke-dasharray:.17 .13;stroke-linejoin:round"/><circle cx="${e[0]}" cy="${e[1]}" r=".17" style="fill:none;stroke:var(--opt);stroke-width:.05;stroke-dasharray:.1 .07"/><text x="${e[0]}" y="${e[1]-.32}" text-anchor="middle" style="fill:var(--opt);font:700 .27px var(--display);letter-spacing:.03px;paint-order:stroke;stroke:var(--floor);stroke-width:.13px;stroke-linejoin:round">${tr('ODER','OR')}</text>`}).join('')
         +`<polyline points="${pts(st.path)}" style="fill:none;stroke:${col};stroke-opacity:.8;stroke-width:.055;stroke-linejoin:round;stroke-linecap:round"/>`+st.path.slice(1,-1).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".1" style="fill:${col}"/>`).join('');
     } else hl.innerHTML='';
+    // Nur das Nächste zeigen: Laufwege dieses und des nächsten Schritts, Ballweg des nächsten Schlags
+    let h='';
+    for(let j=1;j<=1;j++){const n=steps[(i+j)%steps.length];
+      if(n.b) h+=`<polyline points="${pts(n.b)}" style="fill:none;stroke:var(--path);stroke-opacity:${j===1?.42:.2};stroke-width:.04;stroke-linejoin:round;stroke-linecap:round"/>`;}
+    for(let j=0;j<=1;j++){const k=(i+j)%steps.length,n=steps[k];
+      Object.entries(n.to||{}).forEach(([pk,t])=>{const f=P0[k][pk];if(f&&dist(f,t)>.15)
+        h+=`<line x1="${f[0]}" y1="${f[1]}" x2="${t[0]}" y2="${t[1]}" style="stroke:${PC[pk]};stroke-opacity:${j===0?.75:.35};stroke-width:.05;stroke-dasharray:.13 .1;stroke-linecap:round"/><circle cx="${t[0]}" cy="${t[1]}" r=".09" style="fill:${PC[pk]};fill-opacity:${j===0?.75:.35}"/>`;});}
+    ahead.innerHTML=h;
   }
   function draw(){
     const s=steps[st.i], p=Math.min(1,st.el/s.d);
@@ -2099,7 +2246,7 @@ function startAnim(svg,d,cap){
     if(st.last==null) st.last=ts;
     const dt=Math.min(.1,(ts-st.last)/1000); st.last=ts;
     if(st.playing){
-      st.el+=dt*st.speed;
+      st.el+=dt*st.speed*TEMPO;
       const s=steps[st.i];
       if(st.el>=s.d){
         st.el=s.d; draw();
@@ -2120,53 +2267,65 @@ const LS='squash-drillbuch-v1';
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem(LS)||'[]'))}catch(e){}
 function saveFavs(){try{localStorage.setItem(LS,JSON.stringify([...favs]))}catch(e){}}
-const state={mode:'court',pl:0,cat:'all',fav:false,lefty:false};
+const state={mode:'court',pl:0,lv:0,cat:'all',fav:false,lefty:false};
 const HKEY='squash-t-party-hand';
 try{state.lefty=localStorage.getItem(HKEY)==='L'}catch(e){}
 const PL=[{v:0,n:'Alle',d:0},{v:1,n:'Solo',d:1},{v:2,n:'Zu zweit',d:2},{v:3,n:'Zu dritt',d:3}];
 
 const $=s=>document.querySelector(s);
-const seg=$('#seg'), chips=$('#chips'), list=$('#list');
+const list=$('#list');
 const PLN={0:['Alle','All'],1:['Solo','Solo'],2:['Zu zweit','Pairs'],3:['Zu dritt','Threes']};
-function renderSeg(){seg.innerHTML=PL.map(p=>`<button type="button" id="pl-${p.v}" data-v="${p.v}" aria-pressed="${p.v===state.pl}"><span class="dots">${p.d?Array(p.d).fill('<i></i>').join(''):'<i></i><i></i><i></i>'}</span>${tr(...PLN[p.v])}</button>`).join('');}
-renderSeg();
-function renderChips(){
-  const cs=state.mode==='body'?BCATS:CATS;
-  chips.innerHTML=cs.map(c=>`<button type="button" class="chip" id="cat-${c.id}" data-c="${c.id}" aria-pressed="${c.id===state.cat}">${c.id==='all'?(state.mode==='body'?tr('Alles','All'):tr('Alle Bereiche','All areas')):catName(c.id)}</button>`).join('');
-  seg.hidden=state.mode==='body';
+const dots=(n,on)=>`<span class="fdots">${[1,2,3].map(i=>`<i class="${i<=on?'on':''}"></i>`).join('')}</span>`;
+function renderFilters(){
+  const body=state.mode==='body', cs=body?BCATS:CATS;
+  $('#f-pl').hidden=body; $('#f-lv').hidden=body;
+  $('#s-pl').innerHTML=[0,1,2,3].map(v=>`<option value="${v}"${v===state.pl?' selected':''}>${tr(...PLN[v])}</option>`).join('');
+  $('#s-lv').innerHTML=[0,1,2,3].map(v=>`<option value="${v}"${v===state.lv?' selected':''}>${tr(...LVN[v])}</option>`).join('');
+  $('#s-cat').innerHTML=cs.map(c=>`<option value="${c.id}"${c.id===state.cat?' selected':''}>${c.id==='all'?(body?tr('Alles','All'):tr('Alle','All')):catName(c.id)}</option>`).join('');
+  $('#fv-pl').textContent=tr(...PLN[state.pl]);
+  $('#fv-lv').textContent=tr(...LVN[state.lv]);
+  $('#fv-cat').textContent=state.cat==='all'?(body?tr('Alles','All'):tr('Alle','All')):catName(state.cat);
+  $('#f-pl').classList.toggle('on',!!state.pl); $('#f-lv').classList.toggle('on',!!state.lv); $('#f-cat').classList.toggle('on',state.cat!=='all');
+  $('#fk-pl').textContent=tr('Spieler','Players'); $('#fk-lv').textContent=tr('Niveau','Level'); $('#fk-cat').textContent=tr('Bereich','Area');
+  $('#favf').setAttribute('aria-label',tr('Nur Favoriten','Favourites only'));
+  $('#freset').textContent=tr('Filter zurücksetzen','Reset filters');
+  $('#freset').hidden=!(state.pl&&!body||state.lv&&!body||state.cat!=='all'||state.fav);
 }
-renderChips();
+renderFilters();
+$('#s-pl').addEventListener('change',e=>{state.pl=+e.target.value;renderFilters();renderList()});
+$('#s-lv').addEventListener('change',e=>{state.lv=+e.target.value;renderFilters();renderList()});
+$('#s-cat').addEventListener('change',e=>{state.cat=e.target.value;renderFilters();renderList()});
+$('#freset').addEventListener('click',()=>{state.pl=0;state.lv=0;state.cat='all';state.fav=false;$('#favf').setAttribute('aria-pressed',false);renderFilters();renderList()});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===state.mode)return;state.mode=b.dataset.m;state.cat='all';
-  $('#modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderChips();renderList()});
+  $('#modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFilters();renderList()});
 const renderSrc=()=>{$('#srclist').innerHTML=Object.entries(SRC).filter(([k,s])=>s.u).map(([k,s])=>`<li><a href="${s.u}" target="_blank" rel="noopener">${srcName(k)}</a></li>`).join('');};
 renderSrc();
 
 const plOf=d=>d.body&&d.p.length===3?'':plLabel(d.p);
 const SP=()=>tr(' Spieler',' players');
 const plLabel=p=>p.length===1&&p[0]===1?'Solo':p.length===1?p[0]+SP():p[0]===1?'1–'+p[p.length-1]+SP():p[0]+'–'+p[p.length-1]+SP();
-const lvl=n=>`<span class="lvl" title="${tr('Niveau','Level')} ${n} ${tr('von','of')} 3">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+const lv1=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');
+const lvl=(n,m)=>{m=m||n;return `<span class="lvl" title="${tr('Niveau','Level')}: ${n===m?tr(...LVN[n]):tr(...LVN[n])+' '+tr('bis','to')+' '+tr(...LVN[m])}">${lv1(n)}${n===m?'':`<span class="lvto">–</span>${lv1(m)}`}</span>`};
 const starSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
 
 const grpOf=d=>{const cs=d.body?BCATS:CATS;const i=cs.findIndex(c=>c.id===d.c[0]);return i<0?99:i};
 function filtered(){
   const ord=new Map(D.map((d,i)=>[d,i]));
-  return D.filter(d=>(state.mode==='body')===!!d.body&&(state.mode==='body'||!state.pl||d.p.includes(state.pl))&&(state.cat==='all'||d.c.includes(state.cat))&&(!state.fav||favs.has(d.id))).sort((a,b)=>grpOf(a)-grpOf(b)||(a.body?0:a.p[0]-b.p[0])||ord.get(a)-ord.get(b));
+  return D.filter(d=>(state.mode==='body')===!!d.body&&(state.mode==='body'||!state.pl||d.p.includes(state.pl))&&(state.mode==='body'||!state.lv||lvSet(d).includes(state.lv))&&(state.cat==='all'||d.c.includes(state.cat))&&(!state.fav||favs.has(d.id))).sort((a,b)=>grpOf(a)-grpOf(b)||(a.body?0:a.p[0]-b.p[0])||ord.get(a)-ord.get(b));
 }
 function renderList(){
   const f=filtered();
   $('#count').textContent=f.length+(f.length===1?tr(' Übung',' drill'):tr(' Übungen',' drills'));
-  if(!f.length){list.innerHTML=`<div class="empty">${state.fav?tr('Noch keine Favoriten in dieser Auswahl. Tippe auf den Stern bei einer Übung, um sie zu merken.','No favourites in this selection yet. Tap the star on a drill to save it.'):tr('Keine Übung passt zu diesem Filter. Wähle einen anderen Bereich oder eine andere Spielerzahl.','No drill matches this filter. Choose another area or number of players.')}</div>`;return}
+  if(!f.length){list.innerHTML=`<div class="empty">${state.fav?tr('Noch keine Favoriten in dieser Auswahl. Tippe auf den Stern bei einer Übung, um sie zu merken.','No favourites in this selection yet. Tap the star on a drill to save it.'):tr('Keine Übung passt zu diesem Filter. Ändere Spielerzahl, Niveau oder Bereich.','No drill matches this filter. Change players, level or area. number of players.')}</div>`;return}
   let lastG=null;
   list.innerHTML=f.map(d=>{const g=state.cat==='all'?grpOf(d):null, hd=g!==null&&g!==lastG?`<h2 class="grp">${catName(d.c[0])}</h2>`:'';lastG=g;return hd+`<div class="card" role="button" tabindex="0" data-id="${d.id}">
     <span class="thumb${d.f?' fig':''}">${d.f?figThumb(d):courtSVG(vv(d,0),false)}</span>
     <span class="body"><span class="tag">${d.c.map(catName).join(' · ')}</span><h3>${nameOf(d)}</h3>
-      <span class="meta">${plOf(d)?`<span>${plOf(d)}</span>`:''}<span>${d.t}</span>${lvl(d.lv)}${d.mat?`<span>+ ${d.mat}</span>`:''}</span>${d.stages?`<span class="kinds"><span class="nst">${d.stages.length} ${tr('Stufen','steps')}</span>${['var','opt','cond'].filter(k=>d.stages.some(x=>x.k===k)).map(k=>`<span class="kb k-${k}">${kname(k)}</span>`).join('')}</span>`:''}</span>
+      <span class="meta">${plOf(d)?`<span>${plOf(d)}</span>`:''}<span>${d.t}</span>${lvl(lvMin(d),lvMax(d))}${d.mat?`<span>+ ${d.mat}</span>`:''}</span>${d.stages?`<span class="kinds"><span class="nst">${d.stages.length} ${tr('Stufen','steps')}</span>${['var','opt','cond'].filter(k=>d.stages.some(x=>x.k===k)).map(k=>`<span class="kb k-${k}">${kname(k)}</span>`).join('')}</span>`:''}</span>
     <button type="button" class="star" data-fav="${d.id}" aria-pressed="${favs.has(d.id)}" aria-label="${tr('Als Favorit merken','Save as favourite')}">${starSVG}</button>
   </div>`}).join('');
 }
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.pl=+b.dataset.v;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()});
-$('#favf').addEventListener('click',e=>{state.fav=!state.fav;e.currentTarget.setAttribute('aria-pressed',state.fav);renderList()});
+$('#favf').addEventListener('click',e=>{state.fav=!state.fav;e.currentTarget.setAttribute('aria-pressed',state.fav);renderFilters();renderList()});
 function toggleFav(id,btn){favs.has(id)?favs.delete(id):favs.add(id);saveFavs();if(btn)btn.setAttribute('aria-pressed',favs.has(id));if(state.fav)renderList()}
 list.addEventListener('click',e=>{
   const sb=e.target.closest('[data-fav]'); if(sb){e.stopPropagation();toggleFav(sb.dataset.fav,sb);return}
@@ -2190,11 +2349,11 @@ function openDetail(id){
   const srcs=d.s.map(k=>{const s=SRC[k],n=srcName(k);return s.u?`<li><a href="${s.u}" target="_blank" rel="noopener">${n}</a></li>`:`<li>${n}</li>`}).join('');
   const si=stageIdx(d), S=d.stages, cs=S&&S[si], view=d.a?vv(d):d;
   const players=d.a?Object.keys(view.a.start):[];
-  const stageUI=S?`<div class="lv-row" role="group" aria-label="${tr('Stufen der Übung','Steps of the drill')}">${S.map((x,i)=>`<button type="button" class="lvchip k-${x.k}" data-st="${i}" aria-pressed="${i===si}"><b>${i+1}</b>${kname(x.k)}</button>`).join('')}</div>
-   <div class="rulecard k-${cs.k}"><div class="rk"><span class="kb">${kname(cs.k)}</span><span>${tr('Stufe','Step')} ${si+1} ${tr('von','of')} ${S.length}</span></div><h3>${L2(cs.n)}</h3><p>${T(L2(cs.r))}</p></div>`:'';
+  const stageUI=S?`<div class="lv-row" role="group" aria-label="${tr('Stufen der Übung','Steps of the drill')}">${S.map((x,i)=>`<button type="button" class="lvchip k-${x.k}${state.lv&&x.lv!==state.lv?' dim':''}" data-st="${i}" aria-pressed="${i===si}"><b>${i+1}</b>${kname(x.k)}</button>`).join('')}</div>
+   <div class="rulecard k-${cs.k}"><div class="rk"><span class="kb">${kname(cs.k)}</span><span>${tr('Stufe','Step')} ${si+1} ${tr('von','of')} ${S.length}</span><span class="rlv">${tr(...LVN[cs.lv])} ${lvl(cs.lv)}</span></div><h3>${L2(cs.n)}</h3><p>${T(L2(cs.r))}</p></div>`:'';
   det.innerHTML=`
    <div class="d-title"><span class="tag">${d.c.map(catName).join(' · ')}</span><h2>${nameOf(d)}</h2>
-     <div class="factrow">${plOf(d)?`<span><b>${plOf(d)}</b></span>`:''}<span>${tr('Dauer','Time')} <b>${d.t}</b></span><span>${tr('Niveau','Level')} ${lvl(d.lv)}</span>${d.dose?`<span>${tr('Dosis','Dose')} <b>${dx(d,'dose')}</b></span>`:''}</div></div>
+     <div class="factrow">${plOf(d)?`<span><b>${plOf(d)}</b></span>`:''}<span>${tr('Dauer','Time')} <b>${d.t}</b></span><span>${tr('Niveau','Level')} ${lvl(cs?cs.lv:d.lv)}</span>${d.dose?`<span>${tr('Dosis','Dose')} <b>${dx(d,'dose')}</b></span>`:''}</div></div>
    ${stageUI}
    <div class="stage">
      ${d.f?'<div class="figbox"><svg id="figsvg" viewBox="0 0 300 200" role="img" aria-label="'+tr('Animierte Übung','Animated drill')+': '+d.n+'"></svg></div>':'<div class="courtbox">'+courtSVG(vv(d),true)+'</div>'}
@@ -2206,11 +2365,10 @@ function openDetail(id){
      </div>
      <div class="legend"${d.f?' hidden':''}>${players.map(k=>`<span><i style="background:${PC[k]}"></i>${tr('Spieler','Player')} ${k}</span>`).join('')}${d.a&&d.a.steps.some(s=>s.b)?'<span><i class="ball"></i>'+tr('Ball &amp; Wandkontakt','Ball &amp; wall contact')+'</span>':''}${(view.z||[]).some(z=>z.r&&z.t!=='tabu')?'<span><i class="zone"></i>'+tr('Zielzone','Target zone')+'</span>':''}${d.a&&view.a.steps.some(x=>x.o)?'<span><i class="alt"></i>'+tr('Alternative (Option)','Alternative (option)')+'</span>':''}${(view.z||[]).some(z=>z.t==='tabu')?'<span><i class="tabu"></i>'+tr('Tabu-Zone','No-go zone')+'</span>':''}</div>
    </div>
-   ${S?`<div class="sec"><h4>${tr('Aufbau der Übung','How the drill builds up')}</h4><ol class="lvlist">${S.map((x,i)=>`<li><button type="button" class="k-${x.k}" data-st="${i}" data-up="1" aria-current="${i===si}"><b>${i+1}</b><span><span class="kb">${kname(x.k)}</span><strong>${L2(x.n)}</strong></span></button></li>`).join('')}</ol></div>`:''}
+   ${S?`<div class="sec"><h4>${tr('Aufbau der Übung','How the drill builds up')}</h4><ol class="lvlist">${S.map((x,i)=>`<li><button type="button" class="k-${x.k}${state.lv&&x.lv!==state.lv?' dim':''}" data-st="${i}" data-up="1" aria-current="${i===si}"><b>${i+1}</b><span><span class="kb">${kname(x.k)}</span><strong>${L2(x.n)}</strong>${lvl(x.lv)}</span></button></li>`).join('')}</ol></div>`:''}
    <div class="sec"><h4>${tr('So geht\'s','How it works')}</h4><ol>${dx(d,'so').map(x=>`<li>${T(x)}</li>`).join('')}</ol></div>
    <div class="sec"><h4>${tr('Darauf achten','Focus on')}</h4><ul>${dx(d,'fo').map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>
    <div class="sec"><h4>${d.body?tr('Dosierung','Dosage'):tr('Zählen & steigern','Count & progress')}</h4><p>${T(dx(d,'ze'))}</p></div>
-   <div class="sec"><h4>${tr('Varianten','Variations')}</h4><ul>${dx(d,'va').map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>
    ${d.safe?`<div class="callout"><b>${tr('Sicherheit','Safety')}:</b> ${T(dx(d,'safe'))}</div>`:''}
    <div class="sec src"><h4>${tr('Quelle','Source')}</h4><ul>${srcs}</ul></div>
    <div style="height:32px"></div>`;
@@ -2235,7 +2393,7 @@ function closeDetail(){
   sheet.hidden=true; document.body.style.overflow=''; renderList();
 }
 function route(){
-  const h0=location.hash.slice(3); if(h0!==curId){state.detPl=0;state.detStage=0}
+  const h0=location.hash.slice(3); if(h0!==curId){state.detPl=0;state.detStage=startStage(D.find(x=>x.id===h0))}
   const h=location.hash.slice(1);
   if(h.startsWith('d-')) openDetail(h.slice(2)); else if(!sheet.hidden) closeDetail();
 }
@@ -2287,12 +2445,9 @@ function applyLang(){
   $('#mode-court').textContent=tr('Auf dem Court','On court');
   $('#mode-body').textContent=tr('Für den Körper','For the body');
   $('#modes').setAttribute('aria-label',tr('Bereich','Section'));
-  seg.setAttribute('aria-label',tr('Anzahl Spieler','Number of players'));
-  chips.setAttribute('aria-label',tr('Spielbereich','Area'));
-  $('#favlbl').textContent=tr('Favoriten','Favourites');
   $('#srch').textContent=tr('Quellen','Sources');
   $('#dblnote').textContent=tr('Übungen, die ursprünglich fürs Doppel gedacht sind, habe ich fürs Einzelcourt angepasst.','Drills originally designed for doubles have been adapted for singles courts.');
-  $('#upd').innerHTML=tr('Zuletzt aktualisiert am <time datetime="2026-11-11">11. November 2026</time>.','Last updated on <time datetime="2026-11-11">11 November 2026</time>.');
+  $('#upd').innerHTML=tr('Zuletzt aktualisiert am <time datetime="2026-11-28">28. November 2026</time>.','Last updated on <time datetime="2026-11-28">28 November 2026</time>.');
   $('#wish').textContent=tr('Wünsche, Änderungen oder neue Übungen? Schreib an','Requests, changes or new drills? Write to');
   $('#copymail').textContent=tr('Kopieren','Copy');
   $('#backlbl').textContent=tr('Übersicht','Overview');
@@ -2301,7 +2456,7 @@ function applyLang(){
   $('#dnext').setAttribute('aria-label',tr('Nächste Übung in der Liste','Next drill in the list'));
   $('#dprev').setAttribute('aria-label',tr('Vorherige Übung in der Liste','Previous drill in the list'));
   const pv=$('#priv'); if(pv) pv.innerHTML=tr('Besuche werden anonym mit <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> gezählt, ohne Cookies und ohne persönliche Profile. Favoriten, Sprache, Hell/Dunkel- und Rechts/Links-Wahl bleiben nur auf deinem Gerät.','Visits are counted anonymously with <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, without cookies or personal profiles. Favourites, language, light/dark and left/right settings stay on your device only.');
-  renderSeg(); renderChips(); renderSrc(); syncTheme(); syncHand(); renderList();
+  renderFilters(); renderSrc(); syncTheme(); syncHand(); renderList();
 }
 $('#langbtn').addEventListener('click',()=>{
   LANG=en()?'de':'en';
