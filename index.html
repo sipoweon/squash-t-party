@@ -1953,6 +1953,8 @@ const L2=x=>Array.isArray(x)?x[en()?1:0]:x;
 const kname=k=>L2(KIND[k]);
 /* Aufwärmen an der Seitenwand gehört zu den anderen Aufwärm-Übungen auf dem Court */
 (()=>{const i=D.findIndex(x=>x.id==='sidewall-warmup'),j=D.findIndex(x=>x.id==='pre-match-hit');if(i>=0&&j>=0){const [x]=D.splice(i,1);D.splice(D.findIndex(y=>y.id==='pre-match-hit')+1,0,x);}})();
+/* Easy Jog zu den anderen Laufübungen: direkt nach den Walking Lunges */
+(()=>{const i=D.findIndex(x=>x.id==='easy-jog');if(i<0)return;const [x]=D.splice(i,1);D.splice(D.findIndex(y=>y.id==='lunge-twist')+1,0,x);})();
 
 /* ---------- Varianten aus dem Text als animierte Stufen ---------- */
 const SWD=[[/Vorhand/g,'§V'],[/Rückhand/g,'Vorhand'],[/§V/g,'Rückhand'],[/links/g,'§L'],[/rechts/g,'links'],[/§L/g,'rechts']];
