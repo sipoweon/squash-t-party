@@ -165,16 +165,15 @@ h1 .tp .sbt{animation:sbTrail 2.6s cubic-bezier(.35,0,.25,1) infinite}
   #printview .pv-r{display:grid;grid-template-columns:20mm 1fr 16mm;gap:9px;padding:4px 0;border-bottom:1px solid #e3e3e3;break-inside:avoid}
   #printview .pv-r:last-child{border-bottom:0}
   #printview .pv-svg svg{width:20mm;height:auto;display:block}
-  #printview .pv-svg{--floor:#fff;--floor-line:#8a8a8a;--wall:#111;--outside:#fff;--path:#222;--zone:rgba(0,0,0,.09);--tabu:#000;--gold:#555;--cond:#222;--cond-soft:#ddd;--accent:#222;--muted:#555}
-  #printview .pv-p{stroke:#000;stroke-width:.09}
-  #printview .pv-A{fill:#000}
-  #printview .pv-B{fill:#fff}
-  #printview .pv-C{fill:#b5b5b5}
+  /* Farbig, aber mit klar unterschiedlicher Helligkeit, damit auch ein Schwarz-Weiß-Druck A, B und C trennt (Grauwerte ca. 60 / 190 / 120) */
+  #printview .pv-svg{--floor:#F6EEDC;--floor-line:#C7362C;--wall:#5E6A75;--outside:#fff;--path:#2A2F3A;--zone:rgba(30,61,143,.14);--tabu:#C9302C;--gold:#B8860B;--cond:#7A5A00;--cond-soft:#F2E2A0;--accent:#1E3D8F;--muted:#555}
+  #printview .pv-p{stroke:#111;stroke-width:.09}
+  #printview .pv-A{fill:#1E3D8F}
+  #printview .pv-B{fill:#F5C518}
+  #printview .pv-C{fill:#2E9E5B}
   #printview .pv-pt{font:700 .72px var(--display)}
-  #printview .pv-At{fill:#fff}
-  #printview .pv-Bt,#printview .pv-Ct{fill:#000}
-  #printview .pv-st span{color:#000!important;border-color:#000!important}
-  #printview h2{border-bottom-color:#999!important}
+  #printview .pv-At,#printview .pv-Ct{fill:#fff}
+  #printview .pv-Bt{fill:#111}
   #printview .pv-n{display:flex;align-items:baseline;gap:6px}
   #printview .pv-n b{font-family:var(--display);font-weight:700;font-size:12pt;text-transform:uppercase;letter-spacing:.01em}
   #printview .pv-m{margin-left:auto;font-weight:600;color:#333;white-space:nowrap}
