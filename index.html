@@ -139,6 +139,46 @@ h1 .tp .sbt{animation:sbTrail 2.6s cubic-bezier(.35,0,.25,1) infinite}
 .pdice svg{width:22px;height:22px;display:block}
 .pdice:active{transform:rotate(25deg)}
 .pnote{font-size:.85rem;color:var(--muted);margin:14px 2px 0}
+.pempty{display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--cond);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.pdose{display:block;font-size:.8rem;color:var(--muted);margin-top:1px}
+.pedit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 2px;border:1px solid color-mix(in srgb,var(--gold) 70%,var(--rule));background:transparent;color:var(--fg);border-radius:10px;padding:9px 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+.pedit svg{width:17px;height:17px;color:var(--cond)}
+.pdone{position:sticky;bottom:12px;z-index:5;margin-top:14px;display:flex;justify-content:center}
+.pdone button{width:100%;max-width:420px;border:0;background:var(--gold);color:#1B1B1B;border-radius:12px;padding:12px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#plan.editing .pitem{cursor:default}
+.pctl{display:flex;align-items:center;gap:4px;margin-top:6px}
+.pc{min-width:30px;height:28px;border:1px solid var(--rule);background:var(--surface-2);color:var(--fg);border-radius:7px;font-weight:700;font-size:.95rem;line-height:1;cursor:pointer;padding:0 6px}
+.pc:disabled{opacity:.35;cursor:default}
+.pmin{min-width:52px;text-align:center;font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}
+.psp{flex:1}
+.padd{display:block;width:100%;margin-top:6px;border:1px dashed color-mix(in srgb,var(--gold) 60%,var(--rule));background:transparent;color:var(--cond);border-radius:12px;padding:10px;font-weight:600;font-size:.92rem;cursor:pointer}
+html.pk-on{overflow:hidden}
+.pk{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.55);display:flex;align-items:flex-end;justify-content:center}
+.pk[hidden]{display:none}
+.pks-sheet{width:100%;max-width:640px;max-height:88vh;background:var(--bg);border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.pkh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+.pkh b{font-family:var(--display);font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase}
+.pkc{border:0;background:var(--surface-2);color:var(--fg);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer}
+.pkbar{display:flex;gap:8px;padding:0 16px 10px}
+.pkbar input{flex:1;min-width:0;font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--fg)}
+.pkrand{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface));color:var(--fg);border-radius:10px;padding:0 12px;font-weight:600;cursor:pointer}
+.pkrand svg{width:18px;height:18px}
+.pkl{overflow-y:auto;padding:0 16px 24px;-webkit-overflow-scrolling:touch}
+.pkl h4{margin:14px 2px 6px;font-family:var(--display);font-size:.95rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pkl h4.pkbest{color:var(--cond)}
+.pkl h4.pkall{color:var(--fg)}
+.pkr{border:1px solid var(--rule);background:var(--surface);border-radius:10px;margin-top:6px;overflow:hidden}
+.pkr.open{border-color:var(--gold)}
+.pkd{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--fg);text-align:left;padding:7px 10px 7px 7px;cursor:pointer}
+.pkd .thumb{width:40px}
+.pkt b{display:block;font-family:var(--display);font-weight:600;font-size:1.02rem;text-transform:uppercase;line-height:1.1}
+.pkt span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.pkt em{color:var(--cond);font-style:normal}
+.pkx{color:var(--muted);font-size:.9rem}
+.pks{display:flex;flex-direction:column;gap:4px;padding:0 8px 8px}
+.pkst{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--surface-2);color:var(--fg);border-radius:8px;padding:7px 9px;text-align:left;cursor:pointer;font-size:.9rem}
+.pkst>span:nth-child(2){flex:1}
+.pkn{color:var(--muted);margin:16px 2px}
 .pacts{display:flex;gap:8px;margin:8px 2px 0;flex-wrap:wrap}
 #printview{display:none}
 @media print{
@@ -201,6 +241,12 @@ h1 .tp .sbt{animation:sbTrail 2.6s cubic-bezier(.35,0,.25,1) infinite}
 .pitem{border-left:3px solid var(--gold)}
 
 .kinds .fst{font-size:.8rem;color:var(--muted)}
+.dplan{margin-top:10px;border:1px solid color-mix(in srgb,var(--gold) 70%,var(--rule));background:transparent;color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem;cursor:pointer}
+.dplan[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1B1B1B}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:80;display:flex;align-items:center;gap:14px;background:var(--fg);color:var(--bg);border-radius:12px;padding:11px 14px 11px 16px;font-weight:600;font-size:.92rem;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s,transform .2s;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast span{white-space:nowrap}
+#toast button{flex:0 0 auto;border:0;background:var(--gold);color:#1B1B1B;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
 .btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn.primary{background:var(--accent);color:var(--accent-ink);flex:1}
 .btn.ghost{background:var(--surface);border:1px solid var(--rule)}
@@ -2467,7 +2513,8 @@ function openDetail(id){
    <div class="rulecard k-${cs.k}"><div class="rk"><span class="kb">${kname(cs.k)}</span><span>${tr('Stufe','Step')} ${si+1} ${tr('von','of')} ${S.length}</span><span class="rlv">${tr(...LVN[cs.lv])} ${lvl(cs.lv)}</span></div><h3>${L2(cs.n)}</h3><p>${T(L2(cs.r))}</p></div>`:'';
   det.innerHTML=`
    <div class="d-title"><span class="tag">${d.c.map(catName).join(' · ')}</span><h2>${nameOf(d)}</h2>
-     <div class="factrow">${plOf(d)?`<span><b>${plOf(d)}</b></span>`:''}<span>${tr('Dauer','Time')} <b>${d.t}</b></span><span>${tr('Niveau','Level')} ${lvl(cs?cs.lv:d.lv)}</span>${d.dose?`<span>${tr('Dosis','Dose')} <b>${dx(d,'dose')}</b></span>`:''}</div></div>
+     <div class="factrow">${plOf(d)?`<span><b>${plOf(d)}</b></span>`:''}<span>${tr('Dauer','Time')} <b>${d.t}</b></span><span>${tr('Niveau','Level')} ${lvl(cs?cs.lv:d.lv)}</span>${d.dose?`<span>${tr('Dosis','Dose')} <b>${dx(d,'dose')}</b></span>`:''}</div>
+     <button type="button" class="dplan" id="dplan" aria-pressed="${inPlan(d.id,S?si:0)}">${inPlan(d.id,S?si:0)?'✓ '+tr('Im Trainingsplan','In training plan'):'+ '+tr('Zum Trainingsplan hinzufügen','Add to training plan')}</button></div>
    ${stageUI}
    <div class="stage">
      ${d.f?'<div class="figbox"><svg id="figsvg" viewBox="0 0 300 200" role="img" aria-label="'+tr('Animierte Übung','Animated drill')+': '+d.n+'"></svg></div>':'<div class="courtbox">'+courtSVG(vv(d),true)+'</div>'}
@@ -2498,6 +2545,7 @@ function openDetail(id){
   pp.addEventListener('click',()=>{anim.playing=!anim.playing;setPP()});
   det.querySelector('.ctrls .speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;anim.speed=+b.dataset.s;det.querySelectorAll('.ctrls .speed button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   det.querySelector('#dstar').addEventListener('click',e=>toggleFav(favKey(d.id,si),e.currentTarget));
+  det.querySelector('#dplan').addEventListener('click',e=>{togglePlan(d,S?si:0);const on=inPlan(d.id,S?si:0),b=e.currentTarget;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ '+tr('Im Trainingsplan','In training plan'):'+ '+tr('Zum Trainingsplan hinzufügen','Add to training plan')});
   det.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{state.detStage=+b.dataset.st;const y=b.dataset.up?0:sheet.scrollTop;openDetail(d.id);sheet.scrollTop=y;}));
   const row=det.querySelector('.lv-row'), on=row&&row.querySelector('[aria-pressed="true"]');
   if(on) row.scrollLeft=on.offsetLeft-row.offsetLeft-row.clientWidth/2+on.clientWidth/2;
@@ -3794,28 +3842,9 @@ function qrSVG(text,cls){const q=new QRLIB.QRCode(-1,QRLIB.EC.M);q.addData(text)
   return `<svg class="${cls||''}" viewBox="0 0 ${n+2*z} ${n+2*z}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${n+2*z}" height="${n+2*z}" fill="#fff"/><path d="${p}" fill="#000"/></svg>`}
 /* ---------- Trainingsplan: Aufwärmen, Hauptteil, Spielform, Dehnen ---------- */
 const PKEY='squash-t-party-plan';
-const PLAN={opt:{n:2,min:60,lv:2,foc:'mix'},plan:null};
+const PLAN={opt:{n:2,min:60,lv:2,foc:'mix'},plan:null,edit:false};
 try{const x=JSON.parse(localStorage.getItem(PKEY)||'null');if(x&&x.opt){PLAN.opt=x.opt;PLAN.plan=x.plan||null}}catch(e){}
 const savePlan=()=>{try{localStorage.setItem(PKEY,JSON.stringify({opt:PLAN.opt,plan:PLAN.plan}))}catch(e){}};
-/* Plan als Link: Einstellungen und Übungen stehen in der Adresse, z. B. #plan=2-60-2-mix/easy-jog,leg-curls,…/drive-volley-drop.0,… */
-const KINDS={warm:(i,n,t)=>i===0?'run':(t.hit&&i===n-1)?'hit':'mob',main:()=>'main',game:()=>'game',str:()=>'str'};
-function planCode(p){const o=p.o;return [o.n,o.min,o.lv,o.foc].join('-')+'/'+p.blocks.map(b=>b.items.map(x=>x.st?x.id+'.'+x.st:x.id).join(',')).join('/');}
-function planFromCode(c){
-  try{const [h,...bs]=decodeURIComponent(c).split('/');const [n,min,lv,foc]=h.split('-');const o={n:+n,min:+min,lv:+lv,foc};
-    const t=TPL[o.min]&&tplFor(o); if(!t||![1,2,3].includes(o.n)||![1,2,3].includes(o.lv)||!FOCI.includes(o.foc)||bs.length!==4) return null;
-    const names=['warm','main','game','str'], mins=[t.run+t.mob[0]+t.hit,t.main[0]*t.main[1],t.game,t.str[0]];
-    const blocks=bs.map((b,bi)=>{const its=b?b.split(','):[];return {b:names[bi],min:mins[bi],items:its.map((x,i)=>{const [id,st]=x.split('.');const d=by(id);if(!d) throw 0;
-      const k=KINDS[names[bi]](i,its.length,t);return {id,k,st:d.stages?Math.min(+st||0,d.stages.length-1):0,min:k==='run'?t.run:k==='hit'?t.hit:k==='main'?t.main[1]:k==='game'?t.game:null}})}});
-    return {id:'link',o,blocks};
-  }catch(e){return null}
-}
-function sharePlan(btn){
-  const url=location.origin+location.pathname+'#plan='+planCode(PLAN.plan);
-  const title='Squash T-Party: '+plName(PLAN.plan.o);
-  const done=()=>{const l=btn.querySelector('span');l.textContent=tr('Link kopiert','Link copied');setTimeout(()=>{l.textContent=tr('Trainingsplan teilen','Share plan')},2200)};
-  if(navigator.share){navigator.share({title,text:title,url}).catch(()=>{});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,()=>{prompt('Link',url)});return;}
-}
 const FOCI=['mix','laenge','volley','kurz','bewegung','fitness'];
 const focName=f=>f==='mix'?tr('Gemischt','Mixed'):catName(f);
 /* Minuten pro Block je Gesamtdauer; Hauptteil = Anzahl Drills × Minuten */
@@ -3824,8 +3853,42 @@ const TPL={30:{run:3,mob:[3,2],hit:0,main:[2,8],game:5,str:[3,3]},45:{run:4,mob:
            60:{run:3,mob:[3,3],hit:4,main:[3,11],game:12,str:[5,4]},90:{run:4,mob:[3,3],hit:5,main:[4,13],game:18,str:[8,4]}};
 /* Ohne Einschlagen geht dessen Zeit an Laufen und Mobilisation */
 const tplFor=o=>{const t={...TPL[o.min],mob:[...TPL[o.min].mob]};if(o.n>1&&t.hit){const h=t.hit;t.hit=0;t.run+=Math.ceil(h/2);t.mob[0]+=Math.floor(h/2);}return t};
+/* Minuten gleichmäßig auf mehrere Übungen verteilen, Rest an die ersten */
+const splitMin=(tot,n)=>Array.from({length:n},(_,i)=>Math.floor(tot/n)+(i<tot%n?1:0));
+const bMin=b=>b.items.reduce((a,x)=>a+(x.min||0),0);
+const pTotal=p=>p.blocks.reduce((a,b)=>a+bMin(b),0);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const by=id=>D.find(x=>x.id===id);
+/* Plan als Link: #plan=2-60-2-mix/easy-jog*3,leg-curls*1,…/drive-volley-drop.2*11,… (Stufe nach dem Punkt, Minuten nach dem Stern; „-c“ = eigener Plan) */
+const KINDS={warm:(i,n,t)=>i===0?'run':(t.hit&&i===n-1)?'hit':'mob',main:()=>'main',game:()=>'game',str:()=>'str'};
+const BKIND={warm:'mob',main:'main',game:'game',str:'str'};
+function planCode(p){const o=p.o;return [o.n,o.min,o.lv,o.foc].join('-')+(o.custom?'-c':'')+'/'+p.blocks.map(b=>b.items.map(x=>(x.st?x.id+'.'+x.st:x.id)+'*'+x.min).join(',')).join('/');}
+function planFromCode(c){
+  try{const [h,...bs]=decodeURIComponent(c).split('/');const [n,min,lv,foc,cu]=h.split('-');const o={n:+n,min:+min,lv:+lv,foc};if(cu==='c')o.custom=true;
+    if(![1,2,3].includes(o.n)||![1,2,3].includes(o.lv)||!FOCI.includes(o.foc)||bs.length!==4) return null;
+    const t=TPL[o.min]&&tplFor(o); if(!t&&!o.custom) return null;
+    const names=['warm','main','game','str'];
+    const blocks=bs.map((b,bi)=>{const its=b?b.split(','):[];
+      const items=its.map((x,i)=>{const [a,m]=x.split('*');const [id,st]=a.split('.');const d=by(id);if(!d) throw 0;
+        const k=t?KINDS[names[bi]](i,its.length,t):BKIND[names[bi]];
+        let mn=m!==undefined?Math.max(1,+m||1):null;
+        if(mn===null&&t) mn=k==='run'?t.run:k==='hit'?t.hit:k==='main'?t.main[1]:k==='game'?t.game:null;
+        return {id,k,st:d.stages?Math.min(+st||0,d.stages.length-1):0,min:mn}});
+      /* alte Links ohne Minuten: Mobilisation und Dehnen bekommen ihren Anteil am Block */
+      const nul=items.filter(x=>x.min===null);
+      if(nul.length&&t){const tot=names[bi]==='warm'?t.mob[0]:t.str[0];splitMin(tot,nul.length).forEach((m,i)=>nul[i].min=Math.max(1,m));}
+      nul.forEach(x=>{if(x.min===null)x.min=2});
+      return {b:names[bi],items}});
+    return {id:'link',o,blocks};
+  }catch(e){return null}
+}
+function sharePlan(btn){
+  const url=location.origin+location.pathname+'#plan='+planCode(PLAN.plan);
+  const title='Squash T-Party: '+plName(PLAN.plan);
+  const done=()=>{const l=btn.querySelector('span');l.textContent=tr('Link kopiert','Link copied');setTimeout(()=>{l.textContent=tr('Trainingsplan teilen','Share plan')},2200)};
+  if(navigator.share){navigator.share({title,text:title,url}).catch(()=>{});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,()=>{prompt('Link',url)});return;}
+}
 /* Stufe zum Niveau: passende zufällig, sonst die nächstliegende */
 function pickStage(d,lv,easier){
   if(!d.stages) return 0;
@@ -3833,13 +3896,13 @@ function pickStage(d,lv,easier){
   for(const dl of [0,1,2]){const c=d.stages.map((s,i)=>[s,i]).filter(([s])=>Math.abs(s.lv-want)===dl);if(c.length) return rnd(c)[1];}
   return 0;
 }
-/* Kandidaten bewerten: Fokus und Niveau zählen, bereits gewählte Übungen fallen raus */
+/* Kandidaten bewerten: Fokus und Niveau zählen */
+const fitScore=(d,o)=>{const ls=lvSet(d);let s=0;const f=o.custom?'mix':o.foc;
+  if(f!=='mix'&&d.c.includes(f)) s+=10; if(f!=='mix'&&d.c[0]===f) s+=2;
+  s+=ls.includes(o.lv)?6:ls.some(l=>Math.abs(l-o.lv)===1)?2:0; return s;};
 function pickDrill(pool,o,used){
-  const sc=d=>{const ls=lvSet(d);let s=0;
-    if(o.foc!=='mix'&&d.c.includes(o.foc)) s+=10; if(o.foc!=='mix'&&d.c[0]===o.foc) s+=2;
-    s+=ls.includes(o.lv)?6:ls.some(l=>Math.abs(l-o.lv)===1)?2:0; return s;};
   const c=pool.filter(d=>!used.has(d.id)); if(!c.length) return null;
-  const best=Math.max(...c.map(sc)); const top=c.filter(d=>sc(d)>=best-(o.foc==='mix'?2:0));
+  const best=Math.max(...c.map(d=>fitScore(d,o))); const top=c.filter(d=>fitScore(d,o)>=best-(o.foc==='mix'?2:0));
   return rnd(top);
 }
 const slotPools={
@@ -3847,7 +3910,8 @@ const slotPools={
   mob:o=>['arm-swings','leg-swings','leg-swings-side','high-knees','leg-curls','lunge-twist'].map(by),
   hit:o=>['sidewall-warmup'].map(by),
   main:o=>D.filter(d=>!d.body&&d.p.includes(o.n)&&d.c[0]!=='spiele'&&d.id!=='sidewall-warmup'&&!(o.n>1&&d.p.length===1&&d.p[0]===1)),
-  game:o=>{const g=D.filter(d=>!d.body&&d.p.includes(o.n)&&d.c.includes('spiele'));return g.length?g:D.filter(d=>!d.body&&d.p.includes(o.n)&&d.c.includes('fitness'))},
+  /* Spielform: nur Konditionsspiele und Kurzes Spiel & Touch */
+  game:o=>D.filter(d=>!d.body&&d.p.includes(o.n)&&(d.c.includes('spiele')||d.c.includes('kurz'))&&!(o.n>1&&d.p.length===1&&d.p[0]===1)),
   str:o=>['hamstring','quad','hip-flexor','groin','gluteal','calf','shoulder'].map(by)
 };
 function fillSlot(kind,o,used,idx){
@@ -3860,33 +3924,34 @@ function fillSlot(kind,o,used,idx){
 function makePlan(o){
   const t=tplFor(o), used=new Set(), B=[];
   const it=(kind,min,idx)=>{const x=fillSlot(kind,o,used,idx);if(x)x.min=min;return x};
-  B.push({b:'warm',min:t.run+t.mob[0]+t.hit,items:[it('run',t.run),...Array.from({length:t.mob[1]},()=>it('mob',null)),...(t.hit?[it('hit',t.hit)]:[])].filter(Boolean)});
-  B.push({b:'main',min:t.main[0]*t.main[1],items:Array.from({length:t.main[0]},(_,i)=>it('main',t.main[1],i)).filter(Boolean)});
+  const mob=splitMin(t.mob[0],t.mob[1]), str=splitMin(t.str[0],t.str[1]);
+  B.push({b:'warm',items:[it('run',t.run),...mob.map(m=>it('mob',m)),...(t.hit?[it('hit',t.hit)]:[])].filter(Boolean)});
+  /* Spielform zuerst wählen, damit die wenigen passenden Übungen nicht schon im Hauptteil landen */
+  const game=[it('game',t.game)].filter(Boolean);
+  B.push({b:'main',items:Array.from({length:t.main[0]},(_,i)=>it('main',t.main[1],i)).filter(Boolean)});
   // Haupt-Drills von leicht nach schwer sortieren
   const lvOf=x=>{const d=by(x.id);return d.stages?d.stages[x.st].lv:d.lv};
   B[1].items.sort((a,b)=>lvOf(a)-lvOf(b));
-  B.push({b:'game',min:t.game,items:[it('game',t.game)].filter(Boolean)});
-  B.push({b:'str',min:t.str[0],items:Array.from({length:t.str[1]},()=>it('str',null)).filter(Boolean)});
+  B.push({b:'game',items:game});
+  B.push({b:'str',items:str.map(m=>it('str',m)).filter(Boolean)});
   return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),o:{...o},blocks:B};
 }
-function reroll(bi,ii){
-  const p=PLAN.plan, x=p.blocks[bi].items[ii], used=new Set(p.blocks.flatMap(b=>b.items.map(y=>y.id)));
-  let pool=slotPools[x.k](p.o).filter(d=>d&&!used.has(d.id));
-  if(!pool.length&&x.k==='game') pool=slotPools.main(p.o).filter(d=>!used.has(d.id));
-  if(!pool.length) return;
-  const d=(x.k==='main'||x.k==='game')?pickDrill(pool,p.o,new Set()):rnd(pool);
-  p.blocks[bi].items[ii]={id:d.id,k:x.k,min:x.min,st:(x.k==='main'||x.k==='game')?pickStage(d,p.o.lv,false):0};
-  savePlan(); renderPlan();
-}
+const emptyPlan=o=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),o:{...o,custom:true},blocks:['warm','main','game','str'].map(b=>({b,items:[]}))});
 const BLN={warm:['Aufwärmen','Warm-up'],main:['Hauptteil','Main part'],game:['Spielform','Game'],str:['Dehnen','Stretching']};
-const PRINT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>';
-const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
-const DICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
-const plName=o=>`${o.min} min · ${tr(...[[0],['Solo','Solo'],['Zu zweit','Pairs'],['Zu dritt','Threes']][o.n])} · ${tr(...LVN[o.lv])} · ${focName(o.foc)}`;
+const DEFMIN={warm:3,main:10,game:10,str:2};
+const ICO=(p,extra)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra||''}>${p}</svg>`;
+const PRINT=ICO('<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>');
+const SHARE=ICO('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>');
+const SWAP=ICO('<path d="M7 4L3.5 7.5 7 11"/><path d="M3.5 7.5H18"/><path d="M17 13l3.5 3.5L17 20"/><path d="M20.5 16.5H6"/>');
+const EDIT=ICO('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>');
+const DICE=ICO('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>');
+const plPl=n=>tr(...[[0],['Solo','Solo'],['Zu zweit','Pairs'],['Zu dritt','Threes']][n]);
+const plName=p=>{const o=p.o;return o.custom?`${pTotal(p)} min · ${plPl(o.n)} · ${tr('Eigener Plan','Custom plan')}`:`${pTotal(p)} min · ${plPl(o.n)} · ${tr(...LVN[o.lv])} · ${focName(o.foc)}`};
 const planEntries=()=>PLAN.plan?PLAN.plan.blocks.flatMap(b=>b.items):[];
 function planSel(id,key,vals,lab,cur){
   return `<label class="fsel on2"><span class="fk">${lab}</span><span class="fv">${vals.find(v=>v[0]===cur)[1]}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select data-k="${key}" id="${id}">${vals.map(v=>`<option value="${v[0]}"${v[0]===cur?' selected':''}>${v[1]}</option>`).join('')}</select></label>`;
 }
+const doseOf=d=>(en()&&EN.d[d.id]&&EN.d[d.id].dose)||d.dose||'';
 function renderPlan(){
   const o=PLAN.opt, el=$('#plan');
   const form=`<div class="ptop"><div class="pform">
@@ -3895,32 +3960,101 @@ function renderPlan(){
     ${planSel('p-lv','lv',[[1,tr(...LVN[1])],[2,tr(...LVN[2])],[3,tr(...LVN[3])]],tr('Niveau','Level'),o.lv)}
     ${planSel('p-foc','foc',FOCI.map(f=>[f,focName(f)]),tr('Fokus','Focus'),o.foc)}
   </div>
-  <button type="button" class="btn primary pgo" id="pgo">${PLAN.plan?tr('Neuen Trainingsplan erstellen','Create new training plan'):tr('Trainingsplan erstellen','Create training plan')}</button></div>`;
+  <button type="button" class="btn primary pgo" id="pgo">${PLAN.plan?tr('Neuen Trainingsplan erstellen','Create new training plan'):tr('Trainingsplan erstellen','Create training plan')}</button>
+  <button type="button" class="pempty" id="pempty">${tr('Oder: leeren Plan starten und selbst zusammenstellen','Or: start an empty plan and build it yourself')}</button></div>`;
   let body='';
   if(PLAN.plan){
-    const p=PLAN.plan, po=p.o; let t0=0;
-    body=`<div class="psum"><span><b>${po.min} min</b> · ${tr(...[[0],['Solo','Solo'],['Zu zweit','Pairs'],['Zu dritt','Threes']][po.n])} · ${tr(...LVN[po.lv])} · ${focName(po.foc)}</span></div><div class="pacts"><button type="button" class="pshare" id="pshare">${SHARE}<span>${tr('Trainingsplan teilen','Share plan')}</span></button><button type="button" class="pshare" id="pprint">${PRINT}<span>${tr('Drucken / PDF','Print / PDF')}</span></button></div>`+
-    p.blocks.map((b,bi)=>{const a=t0;t0+=b.min;
-      const bn=b.b==='game'&&po.n===1?tr('Abschluss','Finisher'):tr(...BLN[b.b]);
+    const p=PLAN.plan; let t0=0;
+    body=`<div class="psum"><span><b>${esc(plName(p))}</b></span></div><div class="pacts"><button type="button" class="pshare" id="pshare">${SHARE}<span>${tr('Trainingsplan teilen','Share plan')}</span></button><button type="button" class="pshare" id="pprint">${PRINT}<span>${tr('Drucken / PDF','Print / PDF')}</span></button></div>${PLAN.edit?'':`<button type="button" class="pedit" id="pedit">${EDIT}<span>${tr('Trainingsplan bearbeiten','Edit training plan')}</span></button>`}`+
+    p.blocks.map((b,bi)=>{const a=t0;t0+=bMin(b);
+      const bn=b.b==='game'&&p.o.n===1?tr('Abschluss','Finisher'):tr(...BLN[b.b]);
+      if(!b.items.length&&!PLAN.edit) return '';
       return `<section class="pblock pb-${b.b}"><div class="pbh"><h2>${bn}</h2><span>${a}–${t0} min</span></div>`+
       b.items.map((x,ii)=>{const d=by(x.id), s=d.stages&&d.stages[x.st];
         const sub=s?`<span class="kb k-${s.k}">${kname(s.k)}</span>${L2(s.n)===d.n?'':' '+L2(s.n)}`:(d.body?d.c.map(catName)[0]:d.c.map(catName).join(' · '));
-        const meta=x.min?`${x.min} min`:(en()&&EN.d[d.id]&&EN.d[d.id].dose)||d.dose||d.t;
-        const thumb=d.f?figThumb(d):courtSVG(vv(d,x.st),false);
+        const thumb=d.f?figThumb(d):courtSVG(vv(d,x.st),false), dose=d.body?doseOf(d):'';
         return `<div class="pitem" role="button" tabindex="0" data-b="${bi}" data-i="${ii}">
           <span class="thumb${d.f?' fig':''}">${thumb}</span>
-          <span class="body"><span class="psub">${sub}</span><h3>${nameOf(d)}</h3><span class="meta"><span>${meta}</span>${s?lvl(s.lv):''}</span></span>
-          <button type="button" class="pdice" data-b="${bi}" data-i="${ii}" aria-label="${tr('Andere Übung','Another drill')}" title="${tr('Andere Übung','Another drill')}">${DICE}</button></div>`}).join('')+`</section>`}).join('')+
-    `<p class="pnote">${tr('Mit dem Würfel tauschst du einzelne Übungen aus. Tippe auf eine Übung, um sie mit Animation zu öffnen.','Use the dice to swap single drills. Tap a drill to open it with its animation.')}</p>`;
+          <span class="body"><span class="psub">${sub}</span><h3>${nameOf(d)}</h3>${dose?`<span class="pdose">${esc(dose)}</span>`:''}
+            ${!PLAN.edit?`<span class="meta"><span>${x.min} min</span>${s?lvl(s.lv):''}</span>`:`<span class="pctl"><button type="button" class="pc" data-act="minus" aria-label="${tr('Eine Minute weniger','One minute less')}">−</button><span class="pmin">${x.min} min</span><button type="button" class="pc" data-act="plus" aria-label="${tr('Eine Minute mehr','One minute more')}">+</button>
+            <span class="psp"></span><button type="button" class="pc" data-act="up" aria-label="${tr('Nach oben','Move up')}"${ii===0?' disabled':''}>↑</button><button type="button" class="pc" data-act="down" aria-label="${tr('Nach unten','Move down')}"${ii===b.items.length-1?' disabled':''}>↓</button><button type="button" class="pc" data-act="del" aria-label="${tr('Entfernen','Remove')}">✕</button></span>`}</span>
+          ${PLAN.edit?`<button type="button" class="pdice" data-act="swap" aria-label="${tr('Übung austauschen','Swap drill')}" title="${tr('Übung austauschen','Swap drill')}">${SWAP}</button>`:''}</div>`}).join('')+
+      (PLAN.edit?`<button type="button" class="padd" data-b="${bi}">+ ${tr('Übung hinzufügen','Add drill')}</button>`:'')+`</section>`}).join('')+
+    (PLAN.edit?`<div class="pdone"><button type="button" id="pdone">✓ ${tr('Fertig','Done')}</button></div>`:'')+
+    `<p class="pnote">${PLAN.edit?tr('Tauschen, Minuten ändern, verschieben oder entfernen. Mit „Fertig“ unten geht es zurück zur Ansicht.','Swap, change minutes, move or remove drills. Tap “Done” to go back to the view.'):tr('Tippe auf eine Übung, um sie mit Animation zu öffnen. Mit „Trainingsplan bearbeiten“ kannst du Übungen tauschen, hinzufügen und Minuten ändern.','Tap a drill to open it with its animation. Use “Edit training plan” to swap or add drills and change minutes.')}</p>`;
   } else body=`<div class="empty">${tr('Wähle Spielerzahl, Dauer, Niveau und Fokus. Dann wird ein Trainingsplan aus Aufwärmen, Übungen, einer Spielform und Dehnen zusammengestellt.','Choose players, duration, level and focus to get a plan with a warm-up, drills, a game and stretching.')}</div>`;
-  el.innerHTML=form+body;
+  el.innerHTML=form+body; el.classList.toggle('editing',!!(PLAN.plan&&PLAN.edit));
   const ps=$('#pshare'); if(ps) ps.addEventListener('click',()=>sharePlan(ps));
   const pp=$('#pprint'); if(pp) pp.addEventListener('click',printPlan);
+  const pe=$('#pedit'); if(pe) pe.addEventListener('click',()=>{PLAN.edit=true;renderPlan()});
+  const pd=$('#pdone'); if(pd) pd.addEventListener('click',()=>{PLAN.edit=false;renderPlan()});
   el.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{const k=s.dataset.k;PLAN.opt[k]=k==='foc'?s.value:+s.value;savePlan();renderPlan()}));
-  $('#pgo').addEventListener('click',()=>{PLAN.plan=makePlan(PLAN.opt);savePlan();renderPlan();const f=el.querySelector('.psum');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})});
-  el.querySelectorAll('.pdice').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();reroll(+b.dataset.b,+b.dataset.i)}));
-  el.querySelectorAll('.pitem').forEach(r=>{const go=()=>{const x=PLAN.plan.blocks[+r.dataset.b].items[+r.dataset.i];pendingStage=x.st;location.hash='d-'+x.id};
-    r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  $('#pgo').addEventListener('click',()=>{PLAN.plan=makePlan(PLAN.opt);PLAN.edit=false;savePlan();renderPlan();const f=el.querySelector('.psum');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})});
+  $('#pempty').addEventListener('click',()=>{PLAN.plan=emptyPlan(PLAN.opt);PLAN.edit=true;savePlan();renderPlan();const f=el.querySelector('.psum');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})});
+  el.querySelectorAll('.padd').forEach(b=>b.addEventListener('click',()=>openPicker(+b.dataset.b,null)));
+  el.querySelectorAll('.pitem').forEach(r=>{const bi=+r.dataset.b, ii=+r.dataset.i;
+    const go=()=>{const x=PLAN.plan.blocks[bi].items[ii];pendingStage=x.st;location.hash='d-'+x.id};
+    r.addEventListener('click',e=>{const c=e.target.closest('[data-act]');if(c){e.stopPropagation();if(!c.disabled)itemAct(bi,ii,c.dataset.act);return}if(!PLAN.edit)go()});
+    r.addEventListener('keydown',e=>{if(e.target===r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}})});
+}
+function itemAct(bi,ii,act){
+  const its=PLAN.plan.blocks[bi].items, x=its[ii];
+  if(act==='swap') return openPicker(bi,ii);
+  if(act==='minus') x.min=Math.max(1,x.min-1);
+  if(act==='plus') x.min=Math.min(60,x.min+1);
+  if(act==='up'&&ii>0) [its[ii-1],its[ii]]=[its[ii],its[ii-1]];
+  if(act==='down'&&ii<its.length-1) [its[ii+1],its[ii]]=[its[ii],its[ii+1]];
+  if(act==='del') its.splice(ii,1);
+  savePlan(); renderPlan();
+}
+/* ---------- Auswahlliste zum Austauschen und Hinzufügen ---------- */
+function pickPool(b,o){
+  if(b==='warm') return D.filter(d=>(d.body&&d.c.includes('aufwaermen'))||(d.id==='sidewall-warmup'&&o.n===1));
+  if(b==='str') return D.filter(d=>d.body&&(d.c.includes('dehnen')||d.c.includes('kraft')));
+  if(b==='game') return slotPools.game(o);
+  return D.filter(d=>!d.body&&d.p.includes(o.n)&&!(d.id==='sidewall-warmup'&&o.n>1));
+}
+let PK=null;
+function openPicker(bi,ii){
+  const p=PLAN.plan, b=p.blocks[bi], o={...p.o,n:p.o.n,lv:p.o.lv||PLAN.opt.lv,foc:p.o.custom?PLAN.opt.foc:p.o.foc};
+  PK={bi,ii,o,q:'',open:null};
+  let el=document.getElementById('picker');
+  if(!el){el=document.createElement('div');el.id='picker';el.className='pk';document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target===el)closePicker()});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&PK)closePicker()});}
+  el.hidden=false; document.documentElement.classList.add('pk-on');
+  renderPicker(); const inp=el.querySelector('input'); if(inp&&matchMedia('(pointer:fine)').matches) inp.focus();
+}
+function closePicker(){const el=document.getElementById('picker');if(el)el.hidden=true;document.documentElement.classList.remove('pk-on');PK=null;}
+function choosePick(id,st){
+  const p=PLAN.plan, b=p.blocks[PK.bi], old=PK.ii!==null?b.items[PK.ii]:null, d=by(id);
+  const x={id,k:old?old.k:BKIND[b.b],st:d.stages?st:0,min:old?old.min:(d.body?2:DEFMIN[b.b])};
+  if(old) b.items[PK.ii]=x; else b.items.push(x);
+  closePicker(); savePlan(); renderPlan();
+}
+function renderPicker(){
+  const el=document.getElementById('picker'), p=PLAN.plan, b=p.blocks[PK.bi], o=PK.o;
+  const used=new Set(p.blocks.flatMap(x=>x.items.map(y=>y.id)));
+  const q=PK.q.trim().toLowerCase();
+  const pool=q?D.filter(d=>(nameOf(d)+' '+d.c.map(catName).join(' ')).toLowerCase().includes(q)&&(d.body||d.p.includes(o.n))&&!(d.id==='sidewall-warmup'&&o.n>1)):pickPool(b.b,o);
+  const best=(q||p.o.custom)?[]:pool.filter(d=>!used.has(d.id)).map(d=>[d,fitScore(d,o)]).sort((a,c)=>c[1]-a[1]).slice(0,b.b==='main'||b.b==='game'?6:4).map(x=>x[0]);
+  const rest=pool.filter(d=>!best.includes(d)).sort((a,c)=>grpOf(a)-grpOf(c)||(a.body?0:a.p[0]-c.p[0]));
+  const row=d=>{const st=d.stages, isOpen=PK.open===d.id, inPlan=used.has(d.id);
+    return `<div class="pkr${isOpen?' open':''}"><button type="button" class="pkd" data-id="${d.id}"><span class="thumb${d.f?' fig':''}">${d.f?figThumb(d):courtSVG(vv(d,0), false)}</span><span class="pkt"><b>${nameOf(d)}</b><span>${d.c.map(catName).join(' · ')}${st?` · ${st.length} ${tr('Stufen','steps')}`:''}${inPlan?` · <em>${tr('schon im Plan','already in plan')}</em>`:''}</span></span>${st?`<span class="pkx">${isOpen?'▴':'▾'}</span>`:''}</button>
+      ${st&&isOpen?`<div class="pks">${st.map((s,i)=>`<button type="button" class="pkst k-${s.k}" data-id="${d.id}" data-st="${i}"><span class="kb">${kname(s.k)}</span><span>${L2(s.n)}</span>${lvl(s.lv)}</button>`).join('')}</div>`:''}</div>`};
+  let lastG=null;
+  const restHTML=rest.map(d=>{const g=catName(d.c[0]);const h=g!==lastG?`<h4>${g}</h4>`:'';lastG=g;return h+row(d)}).join('');
+  el.innerHTML=`<div class="pks-sheet" role="dialog" aria-modal="true" aria-label="${PK.ii!==null?tr('Übung austauschen','Swap drill'):tr('Übung hinzufügen','Add drill')}">
+    <div class="pkh"><b>${PK.ii!==null?tr('Übung austauschen','Swap drill'):tr('Übung hinzufügen','Add drill')} · ${tr(...BLN[b.b])}</b><button type="button" class="pkc" aria-label="${tr('Schließen','Close')}">✕</button></div>
+    <div class="pkbar"><input type="search" placeholder="${tr('Übung suchen','Search drills')}" value="${esc(PK.q)}" aria-label="${tr('Übung suchen','Search drills')}"><button type="button" class="pkrand">${DICE}<span>${tr('Zufällig','Random')}</span></button></div>
+    <div class="pkl">${best.length?`<h4 class="pkbest">${tr('Passt gut','Good fit')}</h4>${best.map(row).join('')}`:''}${restHTML?`<h4 class="pkall">${q?tr('Treffer','Results'):tr('Alle Übungen','All drills')}</h4>`+restHTML.replace(/^<h4>[^<]*<\/h4>/,q?'':'$&'):`<p class="pkn">${tr('Keine Übung gefunden.','No drill found.')}</p>`}</div></div>`;
+  el.querySelector('.pkc').addEventListener('click',closePicker);
+  const inp=el.querySelector('input');
+  inp.addEventListener('input',()=>{PK.q=inp.value;const pos=inp.selectionStart;renderPicker();const n=el.querySelector('input');n.focus();n.setSelectionRange(pos,pos)});
+  el.querySelector('.pkrand').addEventListener('click',()=>{const k=PK.ii!==null?b.items[PK.ii].k:BKIND[b.b];const free=pool.filter(d=>!used.has(d.id));
+    let d=(k==='main'||k==='game')?pickDrill(free.length?free:pool,o,new Set()):rnd(free.length?free:pool);if(!d)return;choosePick(d.id,pickStage(d,o.lv,false))});
+  el.querySelectorAll('.pkd').forEach(x=>x.addEventListener('click',()=>{const d=by(x.dataset.id);if(d.stages){PK.open=PK.open===d.id?null:d.id;const sc=el.querySelector('.pkl').scrollTop;renderPicker();el.querySelector('.pkl').scrollTop=sc}else choosePick(d.id,0)}));
+  el.querySelectorAll('.pkst').forEach(x=>x.addEventListener('click',()=>choosePick(x.dataset.id,+x.dataset.st)));
 }
 
 /* ---------- Training drucken: kompakt auf einer A4-Seite ---------- */
@@ -3930,12 +4064,12 @@ const short=t=>{t=String(t);const m=t.match(/^(.{40,190}?[.!?])(\s|$)/);return m
 function printHTML(){
   const p=PLAN.plan, o=p.o; let t0=0;
   const tp=document.querySelector('h1 .tp'), logo=tp?`<span class="pv-logo">${tp.innerHTML}</span>`:'T-Party';
-  const head=`<header class="pv-h"><div><div class="pv-t">Squash ${logo}</div><div class="pv-s">${tr('Trainingsplan','Training plan')} · ${esc(plName(o))}</div></div><div class="pv-d">${new Date().toLocaleDateString(en()?'en-GB':'de-DE',{day:'numeric',month:'long',year:'numeric'})}<br>squash-t-party.de</div></header>`;
-  const blocks=p.blocks.map(b=>{const a=t0;t0+=b.min;
+  const head=`<header class="pv-h"><div><div class="pv-t">Squash ${logo}</div><div class="pv-s">${tr('Trainingsplan','Training plan')} · ${esc(plName(p))}</div></div><div class="pv-d">${new Date().toLocaleDateString(en()?'en-GB':'de-DE',{day:'numeric',month:'long',year:'numeric'})}<br>squash-t-party.de</div></header>`;
+  const blocks=p.blocks.filter(b=>b.items.length).map(b=>{const a=t0;t0+=bMin(b);
     const bn=b.b==='game'&&o.n===1?tr('Abschluss','Finisher'):tr(...BLN[b.b]);
     const hd=`<h2><span>${bn}</span><span>${a}–${t0} min</span></h2>`;
     if(b.b==='warm'||b.b==='str'){
-      return `<section class="pv-b">${hd}<ul class="pv-l">${b.items.map(x=>{const d=by(x.id);const dose=x.min?tr('ca.','approx.')+' '+x.min+' min':((en()&&EN.d[d.id]&&EN.d[d.id].dose)||d.dose||d.t);
+      return `<section class="pv-b">${hd}<ul class="pv-l">${b.items.map(x=>{const d=by(x.id);const dose=d.body&&doseOf(d)?doseOf(d):tr('ca.','approx.')+' '+x.min+' min';
         return `<li><i class="pv-c"></i><b>${esc(nameOf(d))}</b> <span>${esc(dose)}</span></li>`}).join('')}</ul></section>`;
     }
     return `<section class="pv-b">${hd}${b.items.map(x=>{const d=by(x.id), s=d.stages&&d.stages[x.st];
@@ -3961,14 +4095,40 @@ function printPlan(){
 }
 addEventListener('afterprint',()=>{if(pvTheme!==null){document.documentElement.dataset.theme=pvTheme;pvTheme=null}});
 
-/* Gespeicherter Plan kann Übungen enthalten, die es nicht mehr gibt: durch passende neue ersetzen, Stufen begrenzen */
+
+/* Gespeicherter Plan: fehlende Übungen ersetzen, Stufen begrenzen, alte Pläne auf Minuten pro Übung umstellen */
 (()=>{const p=PLAN.plan;if(!p) return;
   try{const used=new Set(p.blocks.flatMap(b=>b.items.map(x=>x.id)));let ch=false;
     p.blocks.forEach(b=>{b.items=b.items.map(x=>{const d=by(x.id);
       if(d){x.st=d.stages?Math.min(x.st||0,d.stages.length-1):0;return x}
-      ch=true;const y=fillSlot(x.k,p.o,used,1);if(y)y.min=x.min;return y}).filter(Boolean)});
+      ch=true;const y=fillSlot(x.k,p.o,used,1);if(y)y.min=x.min;return y}).filter(Boolean);
+      const nul=b.items.filter(x=>!x.min);
+      if(nul.length){ch=true;const rest=Math.max(nul.length,(b.min||nul.length*2)-b.items.reduce((a,x)=>a+(x.min||0),0));splitMin(rest,nul.length).forEach((m,i)=>nul[i].min=Math.max(1,m));}
+      if('min' in b){delete b.min;ch=true}});
     if(ch) savePlan();
   }catch(e){PLAN.plan=null}})();
+
+/* ---------- Aus jeder Übung: zum Trainingsplan hinzufügen ---------- */
+const inPlan=(id,st)=>!!(PLAN.plan&&PLAN.plan.blocks.some(b=>b.items.some(x=>x.id===id&&x.st===st)));
+function togglePlan(d,st){
+  if(inPlan(d.id,st)){PLAN.plan.blocks.forEach(b=>{b.items=b.items.filter(x=>!(x.id===d.id&&x.st===st))});savePlan();toast(tr('Aus dem Trainingsplan entfernt','Removed from training plan'));return}
+  if(!PLAN.plan){const n=d.body||d.p.includes(PLAN.opt.n)?PLAN.opt.n:d.p[0];PLAN.plan=emptyPlan({...PLAN.opt,n});}
+  const bk=d.body?(d.c.includes('aufwaermen')?'warm':'str'):'main', b=PLAN.plan.blocks.find(x=>x.b===bk);
+  b.items.push({id:d.id,k:BKIND[bk],st:d.stages?st:0,min:d.body?2:DEFMIN[bk]});
+  savePlan(); toast(tr('Zum Trainingsplan hinzugefügt','Added to training plan'),tr('Ansehen','View'),viewPlan);
+}
+function viewPlan(){
+  state.mode='plan';$('#modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='plan'));
+  renderFilters();renderList();if(!sheet.hidden){closeDetail();history.replaceState(null,'',location.pathname+location.search+'#liste');}
+}
+let toastT=null;
+function toast(msg,act,fn){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.innerHTML=`<span>${msg}</span>${act?`<button type="button">${act}</button>`:''}`;
+  if(act) t.querySelector('button').addEventListener('click',()=>{t.classList.remove('on');fn()});
+  t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),3500);
+}
 
 /* Hell/Dunkel: ohne eigene Wahl gilt die Systemeinstellung */
 const TKEY='squash-t-party-theme', mq=matchMedia('(prefers-color-scheme: dark)'), tbtn=$('#themebtn');
