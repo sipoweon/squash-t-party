@@ -3807,7 +3807,7 @@ function planFromCode(c){
 function sharePlan(btn){
   const url=location.origin+location.pathname+'#plan='+planCode(PLAN.plan);
   const title='Squash T-Party: '+plName(PLAN.plan.o);
-  const done=()=>{const l=btn.querySelector('span');l.textContent=tr('Link kopiert','Link copied');setTimeout(()=>{l.textContent=tr('Training teilen','Share session')},2200)};
+  const done=()=>{const l=btn.querySelector('span');l.textContent=tr('Link kopiert','Link copied');setTimeout(()=>{l.textContent=tr('Training teilen','Share plan')},2200)};
   if(navigator.share){navigator.share({title,text:title,url}).catch(()=>{});return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,()=>{prompt('Link',url)});return;}
 }
@@ -3887,11 +3887,11 @@ function renderPlan(){
     ${planSel('p-lv','lv',[[1,tr(...LVN[1])],[2,tr(...LVN[2])],[3,tr(...LVN[3])]],tr('Niveau','Level'),o.lv)}
     ${planSel('p-foc','foc',FOCI.map(f=>[f,focName(f)]),tr('Fokus','Focus'),o.foc)}
   </div>
-  <button type="button" class="btn primary pgo" id="pgo">${PLAN.plan?tr('Neues Training erstellen','Create new session'):tr('Training erstellen','Create session')}</button></div>`;
+  <button type="button" class="btn primary pgo" id="pgo">${PLAN.plan?tr('Neues Training erstellen','Create new plan'):tr('Training erstellen','Create plan')}</button></div>`;
   let body='';
   if(PLAN.plan){
     const p=PLAN.plan, po=p.o; let t0=0;
-    body=`<div class="psum"><span><b>${po.min} min</b> · ${tr(...[[0],['Solo','Solo'],['Zu zweit','Pairs'],['Zu dritt','Threes']][po.n])} · ${tr(...LVN[po.lv])} · ${focName(po.foc)}</span></div><div class="pacts"><button type="button" class="pshare" id="pshare">${SHARE}<span>${tr('Training teilen','Share session')}</span></button><button type="button" class="pshare" id="pprint">${PRINT}<span>${tr('Drucken / PDF','Print / PDF')}</span></button></div>`+
+    body=`<div class="psum"><span><b>${po.min} min</b> · ${tr(...[[0],['Solo','Solo'],['Zu zweit','Pairs'],['Zu dritt','Threes']][po.n])} · ${tr(...LVN[po.lv])} · ${focName(po.foc)}</span></div><div class="pacts"><button type="button" class="pshare" id="pshare">${SHARE}<span>${tr('Training teilen','Share plan')}</span></button><button type="button" class="pshare" id="pprint">${PRINT}<span>${tr('Drucken / PDF','Print / PDF')}</span></button></div>`+
     p.blocks.map((b,bi)=>{const a=t0;t0+=b.min;
       const bn=b.b==='game'&&po.n===1?tr('Abschluss','Finisher'):tr(...BLN[b.b]);
       return `<section class="pblock pb-${b.b}"><div class="pbh"><h2>${bn}</h2><span>${a}–${t0} min</span></div>`+
@@ -3904,7 +3904,7 @@ function renderPlan(){
           <span class="body"><span class="psub">${sub}</span><h3>${nameOf(d)}</h3><span class="meta"><span>${meta}</span>${s?lvl(s.lv):''}</span></span>
           <button type="button" class="pdice" data-b="${bi}" data-i="${ii}" aria-label="${tr('Andere Übung','Another drill')}" title="${tr('Andere Übung','Another drill')}">${DICE}</button></div>`}).join('')+`</section>`}).join('')+
     `<p class="pnote">${tr('Mit dem Würfel tauschst du einzelne Übungen aus. Tippe auf eine Übung, um sie mit Animation zu öffnen.','Use the dice to swap single drills. Tap a drill to open it with its animation.')}</p>`;
-  } else body=`<div class="empty">${tr('Wähle Spielerzahl, Dauer, Niveau und Fokus. Dann wird ein Training aus Aufwärmen, Übungen, einer Spielform und Dehnen zusammengestellt.','Choose players, duration, level and focus to get a session with a warm-up, drills, a game and stretching.')}</div>`;
+  } else body=`<div class="empty">${tr('Wähle Spielerzahl, Dauer, Niveau und Fokus. Dann wird ein Training aus Aufwärmen, Übungen, einer Spielform und Dehnen zusammengestellt.','Choose players, duration, level and focus to get a plan with a warm-up, drills, a game and stretching.')}</div>`;
   el.innerHTML=form+body;
   const ps=$('#pshare'); if(ps) ps.addEventListener('click',()=>sharePlan(ps));
   const pp=$('#pprint'); if(pp) pp.addEventListener('click',printPlan);
@@ -3922,7 +3922,7 @@ const short=t=>{t=String(t);const m=t.match(/^(.{40,190}?[.!?])(\s|$)/);return m
 function printHTML(){
   const p=PLAN.plan, o=p.o; let t0=0;
   const tp=document.querySelector('h1 .tp'), logo=tp?`<span class="pv-logo">${tp.innerHTML}</span>`:'T-Party';
-  const head=`<header class="pv-h"><div><div class="pv-t">Squash ${logo}</div><div class="pv-s">${tr('Training','Session')} · ${esc(plName(o))}</div></div><div class="pv-d">${new Date().toLocaleDateString(en()?'en-GB':'de-DE',{day:'numeric',month:'long',year:'numeric'})}<br>squash-t-party.de</div></header>`;
+  const head=`<header class="pv-h"><div><div class="pv-t">Squash ${logo}</div><div class="pv-s">${tr('Training','Training plan')} · ${esc(plName(o))}</div></div><div class="pv-d">${new Date().toLocaleDateString(en()?'en-GB':'de-DE',{day:'numeric',month:'long',year:'numeric'})}<br>squash-t-party.de</div></header>`;
   const blocks=p.blocks.map(b=>{const a=t0;t0+=b.min;
     const bn=b.b==='game'&&o.n===1?tr('Abschluss','Finisher'):tr(...BLN[b.b]);
     const hd=`<h2><span>${bn}</span><span>${a}–${t0} min</span></h2>`;
@@ -3940,7 +3940,7 @@ function printHTML(){
         <p>${esc(short(desc))}</p>${tip?`<p class="pv-tip">${tr('Achte auf','Watch')}: ${esc(short(tip))}</p>`:''}</div>
         <div class="pv-qr">${qrSVG(SITE+'#d-'+d.id+(x.st?'~'+x.st:''))}<span>${tr('Animation','Animation')}</span></div></div>`}).join('')}</section>`;
   }).join('');
-  return head+blocks+`<footer class="pv-f"><div>${tr('QR-Code neben einer Übung scannen, um die Animation zu sehen. Rechts geht es zum ganzen Training in der App.','Scan the QR code next to a drill to see its animation. The one on the right opens the whole session in the app.')}</div><div class="pv-qr pv-qrall">${qrSVG(SITE+'#plan='+planCode(p))}<span>${tr('Ganzes Training','Whole session')}</span></div></footer>`;
+  return head+blocks+`<footer class="pv-f"><div>${tr('QR-Code neben einer Übung scannen, um die Animation zu sehen. Rechts geht es zum ganzen Training in der App.','Scan the QR code next to a drill to see its animation. The one on the right opens the whole plan in the app.')}</div><div class="pv-qr pv-qrall">${qrSVG(SITE+'#plan='+planCode(p))}<span>${tr('Ganzes Training','Whole plan')}</span></div></footer>`;
 }
 let pvTheme=null;
 function printPlan(){
@@ -3987,10 +3987,10 @@ function applyLang(){
   $('#langlbl').textContent=en()?'EN':'DE';
   $('#langbtn').setAttribute('aria-label',en()?'Auf Deutsch umstellen':'Switch to English');
   $('#langbtn').title=en()?'English':'Deutsch';
-  $('#lede').textContent=tr('Übungen von Coaches für dich allein, zu zweit oder zu dritt, dazu Aufwärmen, Dehnen und Kraft. Oder lass dir ein ganzes Training zusammenstellen.','Drills from coaches for solo, pairs or threes, plus warm-up, stretching and strength. Or let the app put together a whole session.');
+  $('#lede').textContent=tr('Übungen von Coaches für dich allein, zu zweit oder zu dritt, dazu Aufwärmen, Dehnen und Kraft. Oder lass dir ein ganzes Training zusammenstellen.','Drills from coaches for solo, pairs or threes, plus warm-up, stretching and strength. Or let the planner put together a whole training plan.');
   $('#mode-court').textContent=tr('Auf dem Court','On court');
   $('#mode-body').textContent=tr('Für den Körper','For the body');
-  $('#mode-plan').textContent=tr('Training','Session');
+  $('#mode-plan').textContent=tr('Training','Planner');
   $('#modes').setAttribute('aria-label',tr('Bereich','Section'));
   $('#srch').textContent=tr('Quellen','Sources');
   $('#dblnote').textContent=tr('Übungen, die ursprünglich fürs Doppel gedacht sind, habe ich fürs Einzelcourt angepasst.','Drills originally designed for doubles have been adapted for singles courts.');
