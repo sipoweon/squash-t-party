@@ -3935,7 +3935,7 @@ function printHTML(){
     const bn=b.b==='game'&&o.n===1?tr('Abschluss','Finisher'):tr(...BLN[b.b]);
     const hd=`<h2><span>${bn}</span><span>${a}–${t0} min</span></h2>`;
     if(b.b==='warm'||b.b==='str'){
-      return `<section class="pv-b">${hd}<ul class="pv-l">${b.items.map(x=>{const d=by(x.id);const dose=x.min?x.min+' min':((en()&&EN.d[d.id]&&EN.d[d.id].dose)||d.dose||d.t);
+      return `<section class="pv-b">${hd}<ul class="pv-l">${b.items.map(x=>{const d=by(x.id);const dose=x.min?tr('ca.','approx.')+' '+x.min+' min':((en()&&EN.d[d.id]&&EN.d[d.id].dose)||d.dose||d.t);
         return `<li><i class="pv-c"></i><b>${esc(nameOf(d))}</b> <span>${esc(dose)}</span></li>`}).join('')}</ul></section>`;
     }
     return `<section class="pv-b">${hd}${b.items.map(x=>{const d=by(x.id), s=d.stages&&d.stages[x.st];
@@ -3943,7 +3943,7 @@ function printHTML(){
       /* Für Schwarz-Weiß-Druck: Spieler als schwarz, weiß und grau mit Buchstaben */
       const svg=courtSVG(vv(d,x.st),false).replace(/(<g data-p="([ABC])"[^>]*>)<circle r="[^"]*" style="[^"]*"\/>/g,'$1<circle r=".62" class="pv-p pv-$2"/><text class="pv-pt pv-$2t" text-anchor="middle" dominant-baseline="central">$2</text>');
       return `<div class="pv-r"><div class="pv-svg">${svg}</div><div class="pv-x">
-        <div class="pv-n"><i class="pv-c"></i><b>${esc(nameOf(d))}</b><span class="pv-m">${x.min} min · ${tr(...LVN[s?s.lv:d.lv])}</span></div>
+        <div class="pv-n"><i class="pv-c"></i><b>${esc(nameOf(d))}</b><span class="pv-m">${tr('ca.','approx.')} ${x.min} min</span></div>
         ${s&&L2(s.n)!==d.n?`<div class="pv-st"><span>${kname(s.k)}</span> ${esc(L2(s.n))}</div>`:''}
         <p>${esc(short(desc))}</p>${tip?`<p class="pv-tip">${tr('Achte auf','Watch')}: ${esc(short(tip))}</p>`:''}</div>
         <div class="pv-qr">${qrSVG(SITE+'#d-'+d.id+(x.st?'~'+x.st:''))}<span>${tr('Animation','Animation')}</span></div></div>`}).join('')}</section>`;
