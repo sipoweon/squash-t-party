@@ -3960,7 +3960,7 @@ function renderPlan(){
     ${planSel('p-lv','lv',[[1,tr(...LVN[1])],[2,tr(...LVN[2])],[3,tr(...LVN[3])]],tr('Niveau','Level'),o.lv)}
     ${planSel('p-foc','foc',FOCI.map(f=>[f,focName(f)]),tr('Fokus','Focus'),o.foc)}
   </div>
-  <button type="button" class="btn primary pgo" id="pgo">${PLAN.plan?tr('Neuen Trainingsplan erstellen','Generate new training plan'):tr('Trainingsplan erstellen','Generate training plan')}</button>
+  <button type="button" class="btn primary pgo" id="pgo">${PLAN.plan?tr('Neuen Trainingsplan generieren','Generate new training plan'):tr('Trainingsplan generieren','Generate training plan')}</button>
   <button type="button" class="pempty" id="pempty">${tr('Oder: leeren Plan starten und selbst zusammenstellen','Or: start an empty plan and build it yourself')}</button></div>`;
   let body='';
   if(PLAN.plan){
