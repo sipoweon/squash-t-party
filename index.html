@@ -165,6 +165,16 @@ h1 .tp .sbt{animation:sbTrail 2.6s cubic-bezier(.35,0,.25,1) infinite}
   #printview .pv-r{display:grid;grid-template-columns:20mm 1fr 16mm;gap:9px;padding:4px 0;border-bottom:1px solid #e3e3e3;break-inside:avoid}
   #printview .pv-r:last-child{border-bottom:0}
   #printview .pv-svg svg{width:20mm;height:auto;display:block}
+  #printview .pv-svg{--floor:#fff;--floor-line:#8a8a8a;--wall:#111;--outside:#fff;--path:#222;--zone:rgba(0,0,0,.09);--tabu:#000;--gold:#555;--cond:#222;--cond-soft:#ddd;--accent:#222;--muted:#555}
+  #printview .pv-p{stroke:#000;stroke-width:.09}
+  #printview .pv-A{fill:#000}
+  #printview .pv-B{fill:#fff}
+  #printview .pv-C{fill:#b5b5b5}
+  #printview .pv-pt{font:700 .72px var(--display)}
+  #printview .pv-At{fill:#fff}
+  #printview .pv-Bt,#printview .pv-Ct{fill:#000}
+  #printview .pv-st span{color:#000!important;border-color:#000!important}
+  #printview h2{border-bottom-color:#999!important}
   #printview .pv-n{display:flex;align-items:baseline;gap:6px}
   #printview .pv-n b{font-family:var(--display);font-weight:700;font-size:12pt;text-transform:uppercase;letter-spacing:.01em}
   #printview .pv-m{margin-left:auto;font-weight:600;color:#333;white-space:nowrap}
@@ -3923,7 +3933,8 @@ function printHTML(){
     }
     return `<section class="pv-b">${hd}${b.items.map(x=>{const d=by(x.id), s=d.stages&&d.stages[x.st];
       const desc=s?L2(s.r):dx(d,'so')[0], tip=(dx(d,'fo')||[])[0];
-      const svg=courtSVG(vv(d,x.st),false);
+      /* Für Schwarz-Weiß-Druck: Spieler als schwarz, weiß und grau mit Buchstaben */
+      const svg=courtSVG(vv(d,x.st),false).replace(/(<g data-p="([ABC])"[^>]*>)<circle r="[^"]*" style="[^"]*"\/>/g,'$1<circle r=".62" class="pv-p pv-$2"/><text class="pv-pt pv-$2t" text-anchor="middle" dominant-baseline="central">$2</text>');
       return `<div class="pv-r"><div class="pv-svg">${svg}</div><div class="pv-x">
         <div class="pv-n"><i class="pv-c"></i><b>${esc(nameOf(d))}</b><span class="pv-m">${x.min} min · ${tr(...LVN[s?s.lv:d.lv])}</span></div>
         ${s&&L2(s.n)!==d.n?`<div class="pv-st"><span>${kname(s.k)}</span> ${esc(L2(s.n))}</div>`:''}
