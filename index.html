@@ -99,8 +99,8 @@ h1 .tp .sbt{animation:sbTrail 2.6s cubic-bezier(.35,0,.25,1) infinite}
 .fsel .fv{font-size:.92rem;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
 .fsel .chev{position:absolute;right:5px;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--muted)}
 .fsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
-.fsel.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-.fsel.on .fk,.fsel.on .chev{color:var(--accent-ink);opacity:.8}
+.fsel.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fsel.on .fk,.fsel.on .chev{color:var(--accent)}
 .fsel:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .fdots{display:inline-flex;gap:2px;flex:0 0 auto}
 .fdots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35}
