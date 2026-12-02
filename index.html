@@ -2854,7 +2854,7 @@ function bFromCode(c){
 }
 const bLink=(r,print)=>(print?SITE:location.origin+location.pathname)+'#drill='+bCode(r,!!print);
 function shareDrill(r){
-  const url=bLink(r), title='Squash T-Party: '+r.n;
+  const url=bLink(r), title=tr(`Squash-Drill „${r.n}“`,`Squash drill “${r.n}”`)+' · Squash T-Party';
   if(navigator.share){navigator.share({title,text:title,url}).catch(()=>{});return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast(tr('Link kopiert','Link copied')),()=>prompt('Link',url));return;}
   prompt('Link',url);
@@ -4354,7 +4354,7 @@ function planFromCode(c){
 }
 function sharePlan(btn){
   const url=location.origin+location.pathname+'#plan='+planCode(PLAN.plan);
-  const title='Squash T-Party: '+plName(PLAN.plan);
+  const title=tr(`Squash-Trainingsplan „${plName(PLAN.plan)}“`,`Squash training plan “${plName(PLAN.plan)}”`)+' · Squash T-Party';
   const done=()=>{const l=btn.querySelector('span');l.textContent=tr('Link kopiert','Link copied');setTimeout(()=>{l.textContent=tr('Trainingsplan teilen','Share plan')},2200)};
   if(navigator.share){navigator.share({title,text:title,url}).catch(()=>{});return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,()=>{prompt('Link',url)});return;}

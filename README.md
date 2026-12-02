@@ -18,7 +18,7 @@
 ## Hinweise
 
 - Als App installieren: Android/Chrome → Menü → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“. iPhone/Safari → Teilen → „Zum Home-Bildschirm“.
-- Der Service Worker lädt immer zuerst die neueste Version aus dem Netz und nutzt die gespeicherte Kopie nur ohne Verbindung. Bei größeren Umbauten in `sw.js` den Cache-Namen hochzählen (aktuell `t-party-v12`).
+- Der Service Worker lädt immer zuerst die neueste Version aus dem Netz und nutzt die gespeicherte Kopie nur ohne Verbindung. Bei größeren Umbauten in `sw.js` den Cache-Namen hochzählen (aktuell `t-party-v13`).
 
 - Der GoatCounter-Zähler steht ganz unten in `index.html`. Bei Updates muss er drin bleiben, sonst werden keine Besuche gezählt. Die bisherigen Zahlen bleiben bei GoatCounter gespeichert.
 - Geöffnete Übungen werden zusätzlich als `/uebung/<name>` gezählt.
