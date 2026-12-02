@@ -297,6 +297,10 @@ main{padding-block:14px 40px}
 .stage{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
 .courtbox{width:100%;max-width:340px;background:var(--outside);border-radius:12px;padding:10px 10px 4px}
 .courtbox svg{display:block;width:100%;height:auto}
+.capflash{animation:capflash 1s ease-out}
+#ahead{transition:opacity .25s}
+.stage .courtbox+.ctrls{margin-top:12px}
+@keyframes capflash{0%,20%{color:var(--hc);text-shadow:0 0 14px color-mix(in srgb,var(--hc) 55%,transparent)}100%{color:inherit;text-shadow:none}}
 .caption{min-height:1.6em;font-family:var(--display);font-size:1.25rem;font-weight:600;letter-spacing:.02em;text-align:center}
 .ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 .speed{display:flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--surface)}
@@ -342,7 +346,7 @@ main{padding-block:14px 40px}
 .lvlist button>span{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;min-width:0}
 .lvlist strong{font-weight:600;font-size:.95rem}
 .lvlist button[aria-current="true"]{border-color:var(--kc);box-shadow:inset 0 0 0 1px var(--kc)}
-.legend i.alt{width:16px;height:0;border-radius:0;border-top:2px dashed var(--opt)}
+.legend i.alt{width:16px;height:0;border-radius:0;border-top:3px dotted var(--muted)}
 .legend i.tabu{border-radius:3px;border:1px solid var(--tabu);background:repeating-linear-gradient(45deg,var(--tabu) 0 2px,transparent 2px 5px)}
 @media (prefers-reduced-motion: reduce){.card:active{transform:none}}
 </style>
@@ -2348,27 +2352,57 @@ function along(p,u){
 }
 let anim=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEMPO=.75;
+const TEMPO=.75*.72;
+const OPT_WAIT=1.05;
+const CAPFLASH=false, SHOTLBL=true, LBL_PRE=.35, LBL_POST=.3, LBL_FADE=.2;
 function startAnim(svg,d,cap){
   const a=d.a, keys=Object.keys(a.start);
   const g={}; keys.forEach(k=>g[k]=svg.querySelector(`[data-p="${k}"]`));
   const ball=svg.querySelector('#ball'), hl=svg.querySelector('#hl'), ahead=svg.querySelector('#ahead');
+  let lb=null;
+  const hitterOf=i=>{const s=steps[i];return keys.reduce((m,k)=>dist(P0[i][k],s.b[0])<dist(P0[i][m],s.b[0])?k:m,keys[0])};
+  /* Beschriftung am Spieler: erscheint kurz vor dem Schlag (hit = Zeitpunkt des Ballkontakts in Animationszeit) */
+  function makeLabel(i,hit,pre){
+    if(lb){lb.remove();lb=null;}
+    const s=steps[i]; if(!SHOTLBL||!s.b||!s.l) return;
+    const hk=hitterOf(i), hp=P0[i][hk]||s.b[0], t0=sw(lab(s.l)).replace(/^[ABC] · /,''), t=t0.charAt(0).toUpperCase()+t0.slice(1);
+    const right=hp[0]>W/2;
+    lb=document.createElementNS('http://www.w3.org/2000/svg','text');
+    /* Längere Hinweise umbrechen: nach Komma, vor „oder“ und nach etwa 15 Zeichen */
+    const parts=t.replace(/\s·\s/g,'\n').replace(/:\s*/g,':\n').replace(/,\s*/g,',\n').replace(/\s+(oder|or)\s+/g,'\n$1 ').split('\n'), lines=[];
+    parts.forEach(pt=>{let cur='';pt.split(' ').forEach(w=>{if(cur&&(cur+' '+w).length>17){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w});if(cur)lines.push(cur)});
+    const LH=.4, below=hp[1]-.36-(lines.length-1)*LH<.55, x=right?-.42:.42, y0=below?.62:-.36-(lines.length-1)*LH;
+    lb.setAttribute('text-anchor',right?'end':'start');
+    lb.setAttribute('style',`fill:${PC[hk]};font:700 .36px var(--display);letter-spacing:.02px;paint-order:stroke;stroke:var(--floor);stroke-width:.15px;stroke-linejoin:round;pointer-events:none`);
+    lines.forEach((ln,j)=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',x);ts.setAttribute('y',(y0+j*LH).toFixed(2));ts.textContent=ln;lb.appendChild(ts)});
+    lb._i=i; lb._hit=hit; lb._t0=pre?st.clk:st.clk-1; lb._k=hk; svg.appendChild(lb); labelOpacity();
+  }
+  function labelOpacity(){
+    if(!lb) return; const c=st.clk, q=st.pos[lb._k];
+    if(q) lb.setAttribute('transform',`translate(${q[0].toFixed(3)} ${q[1].toFixed(3)})`);
+    const a=Math.min(1,(c-lb._t0)/.15), b=1-Math.max(0,Math.min(1,(c-lb._hit-LBL_POST)/LBL_FADE));
+    lb.style.opacity=Math.max(0,Math.min(a,b)).toFixed(3);
+    if(c>lb._hit+LBL_POST+LBL_FADE){lb.remove();lb=null;}
+  }
   // Nur wenn eine Sequenz nicht in der Ausgangsaufstellung endet, gibt es einen kurzen Rückweg
   const endPos={...a.start}; a.steps.forEach(s=>Object.assign(endPos,s.to));
   const closed=keys.every(k=>dist(endPos[k],a.start[k])<.05);
   const steps=closed?a.steps:[...a.steps,{l:'Zurück zur Ausgangsposition',to:{...a.start},d:1}];
   const P0=[];{let q={...a.start};steps.forEach(s=>{P0.push(q);q={...q,...s.to}})}
-  const st={i:0,el:0,last:null,speed:1,playing:!reduce,alive:true,pos:{},from:{},ball:null,path:null,hold:null};
+  const st={i:0,el:0,clk:0,wait:0,last:null,speed:1,playing:!reduce,alive:true,pos:{},from:{},ball:null,path:null,hold:null};
   keys.forEach(k=>{st.pos[k]=[...a.start[k]];st.from[k]=[...a.start[k]];});
   function setStep(i){
     const s=steps[i];
-    cap.innerHTML=(s.k?`<span class="kb k-${s.k}">${kname(s.k)}</span>`:'')+sw(lab(s.l)).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    st.wait=s.b&&s.o&&s.o.length&&steps.length>1?OPT_WAIT:0;
+    const capTxt=sw(lab(s.l)).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    if(!(lb&&lb._i===i&&lb._hit>=st.clk-.2)) makeLabel(i,st.clk,false);
+    if(cap) cap.innerHTML=(s.k?`<span class="kb k-${s.k}">${kname(s.k)}</span>`:'')+(CAPFLASH&&s.b&&s.l?`<span class="capflash" style="--hc:${PC[keys.reduce((m,k)=>dist(P0[i][k],s.b[0])<dist(P0[i][m],s.b[0])?k:m,keys[0])]}">${capTxt}</span>`:capTxt);
     // Ball startet dort, wo er zuletzt war: keine Sprünge zwischen den Schlägen
     st.path=s.b?(st.ball&&dist(st.ball,s.b[0])<.6?[st.ball,...s.b.slice(1)]:s.b):null;
     st.hold=s.h?(st.ball&&dist(st.ball,s.h)<.6?st.ball:s.h):null;
     if(st.path){
       const hk=keys.reduce((m,k)=>dist(P0[i][k],s.b[0])<dist(P0[i][m],s.b[0])?k:m,keys[0]), col=PC[hk];
-      hl.innerHTML=(s.o||[]).map(q=>{const e=q[q.length-1],p0=[st.path[0],...q.slice(1)];return `<polyline points="${pts(p0)}" style="fill:none;stroke:var(--opt);stroke-opacity:.8;stroke-width:.05;stroke-dasharray:.17 .13;stroke-linejoin:round"/><circle cx="${e[0]}" cy="${e[1]}" r=".17" style="fill:none;stroke:var(--opt);stroke-width:.05;stroke-dasharray:.1 .07"/><text x="${e[0]}" y="${e[1]-.32}" text-anchor="middle" style="fill:var(--opt);font:700 .27px var(--display);letter-spacing:.03px;paint-order:stroke;stroke:var(--floor);stroke-width:.13px;stroke-linejoin:round">${tr('ODER','OR')}</text>`}).join('')
+      hl.innerHTML='<g class="optg">'+(s.o||[]).map(q=>{const e=q[q.length-1],p0=[st.path[0],...q.slice(1)];return `<polyline points="${pts(p0)}" style="fill:none;stroke:${col};stroke-opacity:.9;stroke-width:.08;stroke-dasharray:.001 .16;stroke-linecap:round;stroke-linejoin:round"/><circle cx="${e[0]}" cy="${e[1]}" r=".17" style="fill:none;stroke:${col};stroke-width:.05"/><text x="${e[0]}" y="${e[1]-.32}" text-anchor="middle" style="fill:${col};font:700 .27px var(--display);letter-spacing:.03px;paint-order:stroke;stroke:var(--floor);stroke-width:.13px;stroke-linejoin:round">${tr('ODER','OR')}</text>`}).join('')+'</g>'
         +`<polyline points="${pts(st.path)}" style="fill:none;stroke:${col};stroke-opacity:.8;stroke-width:.055;stroke-linejoin:round;stroke-linecap:round"/>`+st.path.slice(1,-1).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".1" style="fill:${col}"/>`).join('');
     } else hl.innerHTML='';
     // Nur das Nächste zeigen: Laufwege dieses und des nächsten Schritts, Ballweg des nächsten Schlags
@@ -2380,6 +2414,7 @@ function startAnim(svg,d,cap){
       Object.entries(n.to||{}).forEach(([pk,t])=>{const f=P0[k][pk];if(f&&dist(f,t)>.15)
         h+=`<line x1="${f[0]}" y1="${f[1]}" x2="${t[0]}" y2="${t[1]}" style="stroke:${PC[pk]};stroke-opacity:${j===0?.75:.35};stroke-width:.05;stroke-dasharray:.13 .1;stroke-linecap:round"/><circle cx="${t[0]}" cy="${t[1]}" r=".09" style="fill:${PC[pk]};fill-opacity:${j===0?.75:.35}"/>`;});}
     ahead.innerHTML=h;
+    if(lb&&lb._i===i) lb._hit=st.clk+st.wait;
   }
   function draw(){
     const s=steps[st.i], p=Math.min(1,st.el/s.d);
@@ -2387,6 +2422,11 @@ function startAnim(svg,d,cap){
     let bp=null;
     if(st.path) bp=along(st.path,p); else if(st.hold) bp=st.hold;
     st.ball=bp;
+    ahead.style.opacity=st.wait>0?0:1;
+    const og=hl.firstElementChild; if(og&&og.classList.contains('optg')) og.style.opacity=st.wait>0?1:Math.max(.3,1-st.el/.3*.7).toFixed(2);
+    const ni=(st.i+1)%steps.length;
+    if(SHOTLBL&&steps[ni].b&&!(lb&&lb._i===ni&&lb._hit>=st.clk-.2)&&s.d-st.el<=LBL_PRE&&steps.length>1) makeLabel(ni,st.clk+(s.d-st.el),true);
+    labelOpacity();
     if(bp){ball.setAttribute('cx',bp[0].toFixed(3));ball.setAttribute('cy',bp[1].toFixed(3));ball.style.opacity=1}
     else ball.style.opacity=0;
   }
@@ -2395,7 +2435,8 @@ function startAnim(svg,d,cap){
     if(st.last==null) st.last=ts;
     const dt=Math.min(.1,(ts-st.last)/1000); st.last=ts;
     if(st.playing){
-      st.el+=dt*st.speed*TEMPO;
+      const inc=dt*st.speed*TEMPO; st.clk+=inc;
+      if(st.wait>0) st.wait=Math.max(0,st.wait-inc); else st.el+=inc;
       const s=steps[st.i];
       if(st.el>=s.d){
         st.el=s.d; draw();
@@ -2518,11 +2559,11 @@ function openDetail(id){
    ${stageUI}
    <div class="stage">
      ${d.f?'<div class="figbox"><svg id="figsvg" viewBox="0 0 300 200" role="img" aria-label="'+tr('Animierte Übung','Animated drill')+': '+d.n+'"></svg></div>':'<div class="courtbox">'+courtSVG(vv(d),true)+'</div>'}
-     <div class="caption${S?' tall':''}" id="cap" aria-live="polite"></div>
+     ${d.f?`<div class="caption" id="cap" aria-live="polite"></div>`:''}
      <div class="ctrls">
-       <button class="btn ghost" id="pp" type="button"></button>
-       <div class="speed" role="group" aria-label="Tempo">${[['0.5',tr('0,5×','0.5×')],['1','1×'],['1.5',tr('1,5×','1.5×')]].map(([v,l])=>`<button type="button" id="sp-${v.replace('.','')}" data-s="${v}" aria-pressed="${v==='1'}">${l}</button>`).join('')}</div>
        <button class="star" id="dstar" type="button" aria-pressed="${favs.has(favKey(d.id,si))}" aria-label="${S?tr('Diese Stufe als Favorit merken','Save this step as favourite'):tr('Als Favorit merken','Save as favourite')}">${starSVG}</button>
+       <div class="speed" role="group" aria-label="Tempo">${[['0.5',tr('0,5×','0.5×')],['1','1×'],['1.5',tr('1,5×','1.5×')]].map(([v,l])=>`<button type="button" id="sp-${v.replace('.','')}" data-s="${v}" aria-pressed="${v==='1'}">${l}</button>`).join('')}</div>
+       <button class="btn ghost" id="pp" type="button"></button>
      </div>
      <div class="legend"${d.f?' hidden':''}>${players.map(k=>`<span><i style="background:${PC[k]}"></i>${tr('Spieler','Player')} ${k}</span>`).join('')}${d.a&&d.a.steps.some(s=>s.b)?'<span><i class="ball"></i>'+tr('Ball &amp; Wandkontakt','Ball &amp; wall contact')+'</span>':''}${(view.z||[]).some(z=>z.r&&z.t!=='tabu')?'<span><i class="zone"></i>'+tr('Zielzone','Target zone')+'</span>':''}${d.a&&view.a.steps.some(x=>x.o)?'<span><i class="alt"></i>'+tr('Alternative (Option)','Alternative (option)')+'</span>':''}${(view.z||[]).some(z=>z.t==='tabu')?'<span><i class="tabu"></i>'+tr('Tabu-Zone','No-go zone')+'</span>':''}</div>
    </div>
@@ -2537,7 +2578,7 @@ function openDetail(id){
   sheet.hidden=false; sheet.scrollTop=0;
   document.body.style.overflow='hidden';
   if(d.f){ anim=startFig(det.querySelector('#figsvg'),d); det.querySelector('#cap').textContent=dx(d,'dose')||''; }
-  else anim=startAnim(det.querySelector('.courtbox svg'),mir(vv(d)),det.querySelector('#cap'));
+  else anim=startAnim(det.querySelector('.courtbox svg'),mir(vv(d)),null);
   const pp=det.querySelector('#pp');
   const setPP=()=>{pp.innerHTML=anim.playing?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'+tr('Pause','Pause'):'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>'+tr('Abspielen','Play')};
   setPP();
