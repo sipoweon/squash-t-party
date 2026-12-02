@@ -387,6 +387,10 @@ a.btn{text-decoration:none;color:var(--fg);display:inline-flex;align-items:cente
 .courtbox{width:100%;max-width:340px;background:var(--outside);border-radius:12px;padding:10px 10px 4px}
 .courtbox svg{display:block;width:100%;height:auto}
 .capflash{animation:capflash 1s ease-out}
+.hitring{animation:hitring .42s ease-out forwards;pointer-events:none}
+@keyframes hitring{from{transform:scale(1);opacity:.95}to{transform:scale(2.4);opacity:0}}
+.hitp{animation:hitp .32s ease-out}
+@keyframes hitp{0%{filter:brightness(1.9)}100%{filter:brightness(1)}}
 #ahead{transition:opacity .25s}
 .stage .courtbox+.ctrls{margin-top:12px}
 @keyframes capflash{0%,20%{color:var(--hc);text-shadow:0 0 14px color-mix(in srgb,var(--hc) 55%,transparent)}100%{color:inherit;text-shadow:none}}
@@ -2466,6 +2470,13 @@ function startAnim(svg,d,cap){
     lines.forEach((ln,j)=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',x);ts.setAttribute('y',(y0+j*LH).toFixed(2));ts.textContent=ln;lb.appendChild(ts)});
     lb._i=i; lb._hit=hit; lb._t0=pre?st.clk:st.clk-1; lb._k=hk; svg.appendChild(lb); labelOpacity();
   }
+  function hitFlash(k){
+    if(reduce||!g[k]) return; const c=g[k].querySelector('circle');
+    if(c){c.classList.remove('hitp'); void c.getBoundingClientRect(); c.classList.add('hitp');}
+    const r=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    r.setAttribute('r','.3'); r.setAttribute('class','hitring'); r.setAttribute('style',`fill:none;stroke:${PC[k]};stroke-width:.1`);
+    g[k].insertBefore(r,g[k].firstChild); setTimeout(()=>r.remove(),450);
+  }
   function labelOpacity(){
     if(!lb) return; const c=st.clk, q=st.pos[lb._k];
     if(q) lb.setAttribute('transform',`translate(${q[0].toFixed(3)} ${q[1].toFixed(3)})`);
@@ -2482,6 +2493,7 @@ function startAnim(svg,d,cap){
   keys.forEach(k=>{st.pos[k]=[...a.start[k]];st.from[k]=[...a.start[k]];});
   function setStep(i){
     const s=steps[i];
+    st.fl=false;
     st.wait=s.b&&s.o&&s.o.length&&steps.length>1?OPT_WAIT:0;
     const capTxt=sw(lab(s.l)).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     if(!(lb&&lb._i===i&&lb._hit>=st.clk-.2)) makeLabel(i,st.clk,false);
@@ -2516,6 +2528,7 @@ function startAnim(svg,d,cap){
     const ni=(st.i+1)%steps.length;
     if(SHOTLBL&&steps[ni].b&&!(lb&&lb._i===ni&&lb._hit>=st.clk-.2)&&s.d-st.el<=LBL_PRE&&steps.length>1) makeLabel(ni,st.clk+(s.d-st.el),true);
     labelOpacity();
+    if(s.b&&!st.fl&&!(st.wait>0)&&st.playing){st.fl=true;hitFlash(hitterOf(st.i));}
     if(bp){ball.setAttribute('cx',bp[0].toFixed(3));ball.setAttribute('cy',bp[1].toFixed(3));ball.style.opacity=1}
     else ball.style.opacity=0;
   }
