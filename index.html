@@ -2620,9 +2620,9 @@ function renderList(){
   $('#count').textContent=f.length+(f.length===1?tr(' Übung',' drill'):tr(' Übungen',' drills'));
   if(!f.length){list.innerHTML=bNewBtn()+`<div class="empty">${state.fav?tr('Noch keine Favoriten in dieser Auswahl. Tippe auf den Stern bei einer Übung, um sie zu merken.','No favourites in this selection yet. Tap the star on a drill to save it.'):tr('Keine Übung passt zu diesem Filter. Ändere Spielerzahl, Niveau oder Bereich.','No drill matches this filter. Change players, level or area. number of players.')}</div>`;return}
   let lastG=null;
-  list.innerHTML=bNewBtn()+f.map(d=>{const g=state.cat==='all'?grpOf(d):null, hd=g!==null&&g!==lastG?`<h2 class="grp">${g===-1?tr('Eigene Drills','My drills'):catName(d.c[0])}</h2>`:'';lastG=g;return hd+`<div class="card" role="button" tabindex="0" data-id="${d.id}" data-st="${d._st||0}">
+  list.innerHTML=bNewBtn()+f.map(d=>{const g=state.cat==='all'?grpOf(d):null, hd=g!==null&&g!==lastG?`<h2 class="grp">${g===-1?tr('Eigene Übungen','My drills'):catName(d.c[0])}</h2>`:'';lastG=g;return hd+`<div class="card" role="button" tabindex="0" data-id="${d.id}" data-st="${d._st||0}">
     <span class="thumb${d.f?' fig':''}">${d.f?figThumb(d):courtSVG(vv(d,d._st||0),false)}</span>
-    <span class="body"><span class="tag">${d.own?tr('Eigener Drill','My drill')+' · ':''}${d.c.map(catName).join(' · ')}</span><h3>${nameOf(d)}</h3>
+    <span class="body"><span class="tag">${d.own?tr('Eigene Übung','My drill')+' · ':''}${d.c.map(catName).join(' · ')}</span><h3>${nameOf(d)}</h3>
       <span class="meta">${plOf(d)?`<span>${plOf(d)}</span>`:''}<span>${d.t}</span>${d._key&&d.stages?lvl(d.stages[d._st].lv):lvl(lvMin(d),lvMax(d))}${d.mat?`<span>+ ${d.mat}</span>`:''}</span>${d.stages&&d._key?`<span class="kinds"><span class="kb k-${d.stages[d._st].k}">${kname(d.stages[d._st].k)}</span><span class="fst">${L2(d.stages[d._st].n)===d.n?'':L2(d.stages[d._st].n)}</span></span>`:''}${d.stages&&!d._key?`<span class="kinds"><span class="nst">${d.stages.length} ${tr('Stufen','steps')}</span>${['var','opt','cond'].filter(k=>d.stages.some(x=>x.k===k)).map(k=>`<span class="kb k-${k}">${kname(k)}</span>`).join('')}</span>`:''}</span>
     <button type="button" class="star" data-fav="${d._key||d.id}" aria-pressed="${d._key?true:favHasDrill(d.id)}" aria-label="${tr('Als Favorit merken','Save as favourite')}">${starSVG}</button>
   </div>`}).join('');
@@ -2657,7 +2657,7 @@ function openDetail(id){
   const stageUI=S?`<div class="lv-row" role="group" aria-label="${tr('Stufen der Übung','Steps of the drill')}">${S.map((x,i)=>`<button type="button" class="lvchip k-${x.k}${state.lv&&x.lv!==state.lv?' dim':''}" data-st="${i}" aria-pressed="${i===si}"><b>${i+1}</b>${kname(x.k)}</button>`).join('')}</div>
    <div class="rulecard k-${cs.k}"><div class="rk"><span class="kb">${kname(cs.k)}</span><span>${tr('Stufe','Step')} ${si+1} ${tr('von','of')} ${S.length}</span><span class="rlv">${tr(...LVN[cs.lv])} ${lvl(cs.lv)}</span></div><h3>${L2(cs.n)}</h3><p>${T(L2(cs.r))}</p></div>`:SUMM[d.id]?`<div class="rulecard k-base"><p>${T(tr(...SUMM[d.id]))}</p></div>`:'';
   det.innerHTML=`
-   <div class="d-title"><span class="tag">${d.own||d.tmp?tr('Eigener Drill','My drill')+' · ':''}${d.c.map(catName).join(' · ')}</span><h2>${nameOf(d)}</h2>
+   <div class="d-title"><span class="tag">${d.own||d.tmp?tr('Eigene Übung','My drill')+' · ':''}${d.c.map(catName).join(' · ')}</span><h2>${nameOf(d)}</h2>
      <div class="factrow">${plOf(d)?`<span><b>${plOf(d)}</b></span>`:''}<span>${tr('Dauer','Time')} <b>${d.t}</b></span><span>${tr('Niveau','Level')} ${lvl(cs?cs.lv:d.lv)}</span>${d.dose?`<span>${tr('Dosis','Dose')} <b>${dx(d,'dose')}</b></span>`:''}</div>
      ${d.tmp?'':`<button type="button" class="dplan" id="dplan" aria-pressed="${inPlan(d.id,S?si:0)}">${inPlan(d.id,S?si:0)?'✓ '+tr('Im Trainingsplan','In training plan'):'+ '+tr('Zum Trainingsplan hinzufügen','Add to training plan')}</button>`}${ownRow(d)}</div>
    ${stageUI}
@@ -2731,8 +2731,8 @@ addEventListener('hashchange',route);
    Ein eigener Drill ist eine Liste von Schlägen [Spieler, Schlagart, Zielzone].
    Jeder Schlag startet dort, wo der vorige gelandet ist; der erste dort, wo der letzte landet. So läuft die Folge als Schleife. */
 const DKEY='squash-t-party-drills';
-SRC.own={n:'Eigener Drill, erstellt mit dem Drill Builder',u:''}; EN.src.own='Your own drill, made with the Drill Builder';
-SRC.shared={n:'Geteilter Drill, erstellt mit dem Drill Builder',u:''}; EN.src.shared='Shared drill, made with the Drill Builder';
+SRC.own={n:'Eigene Übung, erstellt mit dem Übungs-Baukasten',u:''}; EN.src.own='Your own drill, made with the Drill Builder';
+SRC.shared={n:'Geteilte Übung, erstellt mit dem Übungs-Baukasten',u:''}; EN.src.shared='Shared drill, made with the Drill Builder';
 const BCAT=['laenge','volley','kurz','bewegung','spiele','fitness'];
 const BMIN=[5,10,15,20];
 const bCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -2867,7 +2867,7 @@ function bFromCode(c){
 }
 const bLink=(r,print)=>(print?SITE:location.origin+location.pathname)+'#drill='+bCode(r,!!print);
 function shareDrill(r){
-  const url=bLink(r), title=tr(`Squash-Drill „${r.n}“`,`Squash drill “${r.n}”`)+' · Squash T-Party';
+  const url=bLink(r), title=tr(`Squash-Übung „${r.n}“`,`Squash drill “${r.n}”`)+' · Squash T-Party';
   if(navigator.share){navigator.share({title,text:title,url}).catch(()=>{});return;}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast(tr('Link kopiert','Link copied')),()=>prompt('Link',url));return;}
   prompt('Link',url);
@@ -2876,8 +2876,8 @@ const bHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))
 /* Geteilter Link: zeigen, ohne gleich zu speichern; schon gespeicherte Drills direkt öffnen */
 function openShared(code){
   const r=bFromCode(code); history.replaceState(null,'',location.pathname+location.search);
-  if(!r){if(!sheet.hidden)closeDetail();toast(tr('Dieser Drill-Link ist leider ungültig.','Sorry, this drill link is invalid.'));return;}
-  if(!r.n) r.n=tr('Geteilter Drill','Shared drill');
+  if(!r){if(!sheet.hidden)closeDetail();toast(tr('Dieser Übungs-Link ist leider ungültig.','Sorry, this drill link is invalid.'));return;}
+  if(!r.n) r.n=tr('Geteilte Übung','Shared drill');
   const key=bCode(r), mine=OWN.find(x=>bCode(x)===key);
   let id;
   if(mine) id=mine.id;
@@ -2888,20 +2888,20 @@ function adoptShared(d){
   const r={...d.rec,id:'my-'+Date.now().toString(36)};
   OWN.push(r); saveOwn();
   const i=D.findIndex(x=>x.id===d.id); if(i>=0) D.splice(i,1); D.push(bDrill(r));
-  toast(tr('In deinen Drills gespeichert','Saved to your drills'));
+  toast(tr('In deinen Übungen gespeichert','Saved to your drills'));
   history.replaceState(null,'',location.pathname+location.search+'#d-'+r.id); route();
 }
 /* In der Übungsansicht: Bearbeiten, Teilen bzw. Speichern */
-const ownRow=d=>(d.own||d.tmp)?`<div class="ownrow">${d.tmp?`<button type="button" class="dplan" id="oadd">+ ${tr('In meine Drills speichern','Save to my drills')}</button>`:`<button type="button" class="obtn" id="oedit">✎ ${tr('Bearbeiten','Edit')}</button>`}<button type="button" class="obtn" id="oshare">${SHARE}<span>${tr('Mit Spieler oder Coach teilen','Share with player or coach')}</span></button>${d.own?`<button type="button" class="obtn" id="osubmit">${ICO('<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/>')}<span>${tr('Für die Bibliothek vorschlagen','Suggest for the library')}</span></button>`:''}</div>`:'';
+const ownRow=d=>(d.own||d.tmp)?`<div class="ownrow">${d.tmp?`<button type="button" class="dplan" id="oadd">+ ${tr('In meine Übungen speichern','Save to my drills')}</button>`:`<button type="button" class="obtn" id="oedit">✎ ${tr('Bearbeiten','Edit')}</button>`}<button type="button" class="obtn" id="oshare">${SHARE}<span>${tr('Mit Spieler oder Coach teilen','Share with player or coach')}</span></button>${d.own?`<button type="button" class="obtn" id="osubmit">${ICO('<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/>')}<span>${tr('Für die Bibliothek vorschlagen','Suggest for the library')}</span></button>`:''}</div>`:'';
 function bindOwn(d){
   if(!d.own&&!d.tmp) return; const q=s=>det.querySelector(s);
   q('#oshare').addEventListener('click',()=>shareDrill(d.rec));
   if(q('#oedit')) q('#oedit').addEventListener('click',()=>{location.hash='builder='+d.id});
   if(q('#oadd')) q('#oadd').addEventListener('click',()=>adoptShared(d));
   if(q('#osubmit')) q('#osubmit').addEventListener('click',()=>{const e=encodeURIComponent;
-    window.open(FORM+'?art='+e('Drill vorschlagen · Suggest a drill')+'&drill='+e(SITE+'#drill='+bCode(d.rec))+'&drillname='+e(d.rec.n)+'&lang='+LANG,'_blank','noopener');});
+    window.open(FORM+'?art='+e('Übung vorschlagen · Suggest a drill')+'&drill='+e(SITE+'#drill='+bCode(d.rec))+'&drillname='+e(d.rec.n)+'&lang='+LANG,'_blank','noopener');});
 }
-const bNewBtn=()=>state.mode==='court'&&!state.fav?`<button type="button" class="bnew" id="bnew"><span class="bplus" aria-hidden="true">+</span><span><b>${tr('Eigenen Drill bauen','Build your own drill')}</b><small>${tr('Drill Builder: Schlagfolge aus Bausteinen zusammenklicken','Drill Builder: put a shot sequence together from building blocks')}</small></span></button>`:'';
+const bNewBtn=()=>state.mode==='court'&&!state.fav?`<button type="button" class="bnew" id="bnew"><span class="bplus" aria-hidden="true">+</span><span><b>${tr('Eigene Übung bauen','Build your own drill')}</b><small>${tr('Übungs-Baukasten: Schlagfolge aus Bausteinen zusammenklicken','Drill Builder: put a shot sequence together from building blocks')}</small></span></button>`:'';
 
 /* ---------- Builder-Ansicht ---------- */
 const BLD={open:false,r:null,edit:null,anim:null,del:false};
@@ -2924,10 +2924,10 @@ function closeBuilder(){
 function renderBuilder(){
   const el=document.getElementById('builder'), r=BLD.r;
   const seg=(key,vals,lab)=>`<div class="bseg" role="group" aria-label="${lab}">${vals.map(([v,l])=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${r[key]===v}">${l}</button>`).join('')}</div>`;
-  el.setAttribute('aria-label','Drill Builder');
+  el.setAttribute('aria-label',tr('Übungs-Baukasten','Drill Builder'));
   el.innerHTML=`<div class="sheet-head"><div class="wrap">
       <button type="button" class="iconbtn" id="bclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${tr('Abbrechen','Cancel')}</button>
-      <div class="grow"></div><b class="bttl">Drill Builder</b><div class="grow"></div>
+      <div class="grow"></div><b class="bttl">${tr('Baukasten','Drill Builder')}</b><div class="grow"></div>
       <button type="button" class="bsave" id="bsave">${tr('Speichern','Save')}</button></div></div>
     <div class="wrap bwrap">
       <div class="bprev"><div class="courtbox" id="bcourt"></div><button type="button" class="bplay" id="bplay"></button></div>
@@ -2946,9 +2946,9 @@ function renderBuilder(){
         <div class="brow2"><label class="bfl"><span>${tr('Bereich','Area')}</span><select id="bc">${BCAT.map(c=>`<option value="${c}"${c===r.c?' selected':''}>${catName(c)}</option>`).join('')}</select></label>
           <label class="bfl"><span>${tr('Dauer','Time')}</span><select id="bt">${BMIN.map(m=>`<option value="${m}"${m===r.t?' selected':''}>${m} min</option>`).join('')}</select></label></div>
         <label class="bfl"><span>${tr('Beschreibung (optional)','Description (optional)')}</span><textarea id="bd" rows="3" maxlength="600" placeholder="${tr('Worauf es ankommt, Regeln, Zählweise …','What matters, rules, scoring …')}">${r.desc}</textarea></label>
-        <div class="bfoot"><button type="button" class="btn primary" id="bsave2">${tr('Drill speichern','Save drill')}</button></div>
-        <p class="bnote">${tr('Eigene Drills bleiben auf diesem Gerät. Mit „Mit Spieler oder Coach teilen“ schickst du sie als Link weiter.','Your own drills stay on this device. Use “Share with player or coach” to send them as a link.')}</p>
-        ${BLD.edit?`<button type="button" class="bdel" id="bdel">${tr('Drill löschen','Delete drill')}</button>`:''}
+        <div class="bfoot"><button type="button" class="btn primary" id="bsave2">${tr('Übung speichern','Save drill')}</button></div>
+        <p class="bnote">${tr('Eigene Übungen bleiben auf diesem Gerät. Mit „Mit Spieler oder Coach teilen“ schickst du sie als Link weiter.','Your own drills stay on this device. Use “Share with player or coach” to send them as a link.')}</p>
+        ${BLD.edit?`<button type="button" class="bdel" id="bdel">${tr('Übung löschen','Delete drill')}</button>`:''}
       </div></div>`;
   bRefresh();
   const hd=el.querySelector('.sheet-head'); el.querySelector('.bprev').style.top=hd.offsetHeight+'px';
@@ -3042,12 +3042,12 @@ function bEvents(el){
   el.addEventListener('input',e=>{const t=e.target,r=BLD.r;if(!r)return;if(t.id==='bn')r.n=bClean(t.value,40);if(t.id==='bd')r.desc=bClean(t.value,600);});
 }
 function bSave(){
-  const r=bNorm(BLD.r); if(!r) return; if(!r.n) r.n=tr('Mein Drill','My drill');
+  const r=bNorm(BLD.r); if(!r) return; if(!r.n) r.n=tr('Meine Übung','My drill');
   if(BLD.edit){r.id=BLD.edit;const i=OWN.findIndex(x=>x.id===r.id);if(i<0)OWN.push(r);else OWN[i]=r;}
   else{r.id='my-'+Date.now().toString(36);OWN.push(r);}
   saveOwn();
   const d=bDrill(r), j=D.findIndex(x=>x.id===r.id); if(j<0) D.push(d); else D[j]=d;
-  closeBuilder(); toast(tr('Drill gespeichert','Drill saved'));
+  closeBuilder(); toast(tr('Übung gespeichert','Drill saved'));
   history.replaceState(null,'',location.pathname+location.search+'#d-'+r.id); curId=null; route();
 }
 function bDelete(){
@@ -3055,7 +3055,7 @@ function bDelete(){
   const j=D.findIndex(x=>x.id===id); if(j>=0) D.splice(j,1);
   [...favs].filter(k=>favSplit(k)[0]===id).forEach(k=>favs.delete(k)); saveFavs();
   if(PLAN.plan){PLAN.plan.blocks.forEach(b=>{b.items=b.items.filter(x=>x.id!==id)});savePlan();}
-  closeBuilder(); toast(tr('Drill gelöscht','Drill deleted'));
+  closeBuilder(); toast(tr('Übung gelöscht','Drill deleted'));
   history.replaceState(null,'',location.pathname+location.search+'#liste'); route();
 }
 
@@ -4526,7 +4526,7 @@ function renderPicker(){
     return `<div class="pkr${isOpen?' open':''}"><button type="button" class="pkd" data-id="${d.id}"><span class="thumb${d.f?' fig':''}">${d.f?figThumb(d):courtSVG(vv(d,0), false)}</span><span class="pkt"><b>${nameOf(d)}</b><span>${d.c.map(catName).join(' · ')}${st?` · ${st.length} ${tr('Stufen','steps')}`:''}${inPlan?` · <em>${tr('schon im Plan','already in plan')}</em>`:''}</span></span>${st?`<span class="pkx">${isOpen?'▴':'▾'}</span>`:''}</button>
       ${st&&isOpen?`<div class="pks">${st.map((s,i)=>`<button type="button" class="pkst k-${s.k}" data-id="${d.id}" data-st="${i}"><span class="kb">${kname(s.k)}</span><span>${L2(s.n)}</span>${lvl(s.lv)}</button>`).join('')}</div>`:''}</div>`};
   let lastG=null;
-  const restHTML=rest.map(d=>{const g=d.own?tr('Eigene Drills','My drills'):catName(d.c[0]);const h=g!==lastG?`<h4>${g}</h4>`:'';lastG=g;return h+row(d)}).join('');
+  const restHTML=rest.map(d=>{const g=d.own?tr('Eigene Übungen','My drills'):catName(d.c[0]);const h=g!==lastG?`<h4>${g}</h4>`:'';lastG=g;return h+row(d)}).join('');
   el.innerHTML=`<div class="pks-sheet" role="dialog" aria-modal="true" aria-label="${PK.ii!==null?tr('Übung austauschen','Swap drill'):tr('Übung hinzufügen','Add drill')}">
     <div class="pkh"><b>${PK.ii!==null?tr('Übung austauschen','Swap drill'):tr('Übung hinzufügen','Add drill')} · ${tr(...BLN[b.b])}</b><button type="button" class="pkc" aria-label="${tr('Schließen','Close')}">✕</button></div>
     <div class="pkbar"><input type="search" placeholder="${tr('Übung suchen','Search drills')}" value="${esc(PK.q)}" aria-label="${tr('Übung suchen','Search drills')}"><button type="button" class="pkrand">${DICE}<span>${tr('Zufällig','Random')}</span></button></div>
@@ -4659,7 +4659,7 @@ function applyLang(){
   $('#nextlbl').textContent=tr('Nächste','Next');
   $('#dnext').setAttribute('aria-label',tr('Nächste Übung in der Liste','Next drill in the list'));
   $('#dprev').setAttribute('aria-label',tr('Vorherige Übung in der Liste','Previous drill in the list'));
-  const pv=$('#priv'); if(pv) pv.innerHTML=tr('Besuche werden anonym mit <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> gezählt, ohne Cookies und ohne persönliche Profile. Favoriten, eigene Drills, Sprache, Hell/Dunkel- und Rechts/Links-Wahl bleiben nur auf deinem Gerät. Feedback wird über ein Formular von Tally verschickt.','Visits are counted anonymously with <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, without cookies or personal profiles. Favourites, your own drills, language, light/dark and left/right settings stay on your device only. Feedback is sent through a Tally form.');
+  const pv=$('#priv'); if(pv) pv.innerHTML=tr('Besuche werden anonym mit <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> gezählt, ohne Cookies und ohne persönliche Profile. Favoriten, eigene Übungen, Sprache, Hell/Dunkel- und Rechts/Links-Wahl bleiben nur auf deinem Gerät. Feedback wird über ein Formular von Tally verschickt.','Visits are counted anonymously with <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>, without cookies or personal profiles. Favourites, your own drills, language, light/dark and left/right settings stay on your device only. Feedback is sent through a Tally form.');
   renderFilters(); renderSrc(); syncTheme(); syncHand(); renderList();
 }
 $('#langbtn').addEventListener('click',()=>{
