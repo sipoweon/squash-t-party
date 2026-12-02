@@ -1895,12 +1895,12 @@ nd({id:'feed-and-kill',n:'Kill from the T',c:['volley','kurz'],p:[3],t:'10 min',
  ]});
 
 nd({id:'boast-drive-rotation',n:'Boast & Drive',np:3,c:['bewegung','laenge'],p:[3],s:['us','pw'],t:'10 min',lv:2,
- so:['Boast & Drive zu dritt.','In der Grundform boastet B hinten, A und C spielen vorne abwechselnd die Drives. Wer nicht dran ist, wartet nahe der Mitte.','Die weiteren Stufen verteilen die Rollen anders, siehe Aufbau der Übung.'],
+ so:['Boast & Drive zu dritt.','In der Grundform boastet B hinten, A und C spielen vorne abwechselnd die Drives. Wer nicht dran ist, wartet nahe der Mitte.','Die weiteren Stufen verteilen die Rollen anders.'],
  fo:['Wissen, wann du dran bist: jeder dritte Schlag.','Laufwege absprechen, damit niemand im Weg steht.'],
  ze:'5 Minuten am Stück, Fehler zählen.',
  va:['Mit Cross statt Drive.'],
  safe:'Zu dritt wird es eng: Der Spieler, der nicht dran ist, bleibt hinter dem Schlagenden.',
- en:{so:['Boast & Drive with three players.','In the base drill B boasts at the back, A and C take turns hitting the drives at the front. Whoever is not hitting waits near the middle.','The further steps share out the roles differently, see how the drill builds up.'],
+ en:{so:['Boast & Drive with three players.','In the base drill B boasts at the back, A and C take turns hitting the drives at the front. Whoever is not hitting waits near the middle.','The further steps share out the roles differently.'],
   fo:['Know when it is your turn: every third shot.','Agree on the running paths so nobody is in the way.'],
   ze:'5 minutes continuously, count mistakes.',
   va:['With cross-court instead of drive.'],
@@ -2526,7 +2526,6 @@ function openDetail(id){
      </div>
      <div class="legend"${d.f?' hidden':''}>${players.map(k=>`<span><i style="background:${PC[k]}"></i>${tr('Spieler','Player')} ${k}</span>`).join('')}${d.a&&d.a.steps.some(s=>s.b)?'<span><i class="ball"></i>'+tr('Ball &amp; Wandkontakt','Ball &amp; wall contact')+'</span>':''}${(view.z||[]).some(z=>z.r&&z.t!=='tabu')?'<span><i class="zone"></i>'+tr('Zielzone','Target zone')+'</span>':''}${d.a&&view.a.steps.some(x=>x.o)?'<span><i class="alt"></i>'+tr('Alternative (Option)','Alternative (option)')+'</span>':''}${(view.z||[]).some(z=>z.t==='tabu')?'<span><i class="tabu"></i>'+tr('Tabu-Zone','No-go zone')+'</span>':''}</div>
    </div>
-   ${S?`<div class="sec"><h4>${tr('Aufbau der Übung','How the drill builds up')}</h4><ol class="lvlist">${S.map((x,i)=>`<li><button type="button" class="k-${x.k}${state.lv&&x.lv!==state.lv?' dim':''}" data-st="${i}" data-up="1" aria-current="${i===si}"><b>${i+1}</b><span><span class="kb">${kname(x.k)}</span><strong>${L2(x.n)}</strong>${lvl(x.lv)}</span></button></li>`).join('')}</ol></div>`:''}
    <div class="sec"><h4>${tr('So geht\'s','How it works')}</h4><ol>${dx(d,'so').map(x=>`<li>${T(x)}</li>`).join('')}</ol></div>
    <div class="sec"><h4>${tr('Darauf achten','Focus on')}</h4><ul>${dx(d,'fo').map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>
    <div class="sec"><h4>${d.body?tr('Dosierung','Dosage'):tr('Zählen & steigern','Count & progress')}</h4><p>${T(dx(d,'ze'))}</p></div>
