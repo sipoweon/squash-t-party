@@ -428,6 +428,14 @@ a.btn{text-decoration:none;color:var(--fg);display:inline-flex;align-items:cente
 .lvchip b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.76rem;background:var(--kc-soft);color:var(--kc);font-variant-numeric:tabular-nums}
 .lvchip[aria-pressed="true"]{border-color:var(--kc);background:var(--kc);color:var(--kink)}
 .lvchip[aria-pressed="true"] b{background:var(--kink);color:var(--kc)}
+/* Breite Querformat-Bildschirme: Animation links (bleibt stehen), Beschreibung rechts */
+@media (min-width:900px) and (orientation:landscape){
+#sheet .wrap{max-width:1180px}
+#detail{display:grid;grid-template-columns:minmax(280px,min(46%,calc((100vh - 270px)*.6 + 20px))) minmax(0,1fr);column-gap:40px;align-items:start}
+#detail>*{grid-column:2}
+#detail>.stage{grid-column:1;grid-row:1/span 40;position:sticky;top:72px;margin-top:18px}
+#detail .courtbox,#detail .figbox{max-width:none}
+}
 .rulecard{margin-top:8px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--kc);border-radius:10px;padding:10px 12px 11px}
 .rulecard .rk{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .rulecard h3{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.1;margin:7px 0 4px;text-transform:uppercase;letter-spacing:.01em}
